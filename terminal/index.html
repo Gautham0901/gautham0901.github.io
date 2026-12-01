@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gautham B · Agent mission control</title>
+<meta name="description" content="Gautham B, Associate Systems Engineer at TCS, building agentic AI for the mainframe SDLC. Explore his work as a live multi-agent pipeline.">
+<meta property="og:title" content="Gautham B · Agent mission control">
+<meta property="og:description" content="Agentic AI for the mainframe. Run the pipeline to meet Gautham.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#E9ECEF;      /* control-room floor: cool grey */
+  --grid:#CDD3DA;
+  --panel:#FFFFFF;
+  --ink:#14202C;        /* navy ink */
+  --ink-2:#55636F;
+  --line:#BFC7CF;
+  --signal:#FF6A13;     /* active agent, live message */
+  --signal-ink:#B84300; /* orange dark enough for text */
+  --done:#0E7C86;       /* finished run */
+  --wait:#E4A400;
+  --sans:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+  --top:58px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--floor);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--signal-ink);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── top bar ── */
+.bar{height:var(--top);display:flex;align-items:center;gap:20px;padding:0 clamp(14px,2.4vw,28px);background:var(--ink);color:#E9EEF2;position:sticky;top:0;z-index:30}
+.brand{font:600 17px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--signal)}
+.stats{display:flex;gap:18px;font:400 11.5px/1 var(--mono);color:#9AA8B4;margin-left:auto;white-space:nowrap}
+.stats b{color:#fff;font-weight:500}
+.run{appearance:none;border:0;background:var(--signal);color:#1A0B00;font:600 15px/1 var(--sans);padding:11px 16px 11px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.run:hover{background:#FF7F33}
+.run svg{width:12px;height:12px}
+.run[aria-pressed="true"]{background:#fff}
+@media (max-width:720px){.stats{display:none}.brand{font-size:15px}.run{margin-left:auto}}
+
+/* ── console layout ── */
+.console{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(380px,1fr);height:calc(100vh - var(--top));height:calc(100svh - var(--top))}
+@media (max-width:960px){.console{grid-template-columns:1fr;height:auto}}
+
+/* ── stage: the agent graph ── */
+.stage{position:relative;overflow:hidden;
+  background:radial-gradient(circle,var(--grid) 1.1px,transparent 1.3px) 0 0/24px 24px,var(--floor)}
+.graph{position:absolute;inset:0}
+@media (max-width:960px){.stage{display:flex;flex-direction:column}.intro{order:-1}.graph{position:relative;inset:auto;height:min(460px,110vw)}}
+.intro{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,32px);max-width:30ch;z-index:2;pointer-events:none}
+.intro h1{font:700 clamp(2rem,4.2vw,3.6rem)/.98 var(--sans);letter-spacing:-.035em;margin:0 0 .3em}
+.intro p{margin:0;color:var(--ink-2);font-size:15px}
+@media (max-width:960px){.intro{position:static;padding:22px 18px 0;max-width:none}.intro h1{font-size:2.2rem}}
+.wires{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.wires line{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 5}
+.wires line.hot{stroke:var(--signal);stroke-dasharray:none;stroke-width:2}
+.wires line.used{stroke:var(--done);stroke-dasharray:none;opacity:.55}
+.wires circle{fill:var(--signal)}
+
+.node{position:absolute;z-index:1;transform:translate(-50%,-50%);touch-action:none;user-select:none;
+  appearance:none;border:1.5px solid var(--ink);background:var(--panel);border-radius:14px;padding:10px 14px 11px 12px;cursor:grab;
+  display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;min-width:150px;
+  box-shadow:0 2px 0 var(--ink);transition:box-shadow .15s,transform .15s}
+.node:hover{box-shadow:0 4px 0 var(--ink);transform:translate(-50%,calc(-50% - 2px))}
+.node.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(20,32,44,.22);transition:none}
+.node .dot{grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;position:relative;background:var(--floor)}
+.node .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.node b{font:600 15px/1.15 var(--sans)}
+.node small{font:400 10.5px/1.3 var(--mono);color:var(--ink-2)}
+.node.thinking{border-color:var(--signal);box-shadow:0 2px 0 var(--signal)}
+.node.thinking .dot{border-color:var(--signal)}
+.node.thinking .dot::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed var(--signal);animation:spin 1.6s linear infinite}
+.node.thinking .dot::after{background:var(--signal)}
+.node.done .dot{background:var(--done);border-color:var(--done)}
+.node.done .dot::after{width:9px;height:5px;border-radius:0;background:none;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.node.current{outline:3px solid rgba(255,106,19,.28);outline-offset:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.node{min-width:0;padding:8px 10px;grid-template-columns:auto;column-gap:0;justify-items:center;text-align:center;row-gap:4px}
+  .node small{display:none}.node .dot{grid-row:auto;width:22px;height:22px}.node b{font-size:13px}}
+
+.js .node{opacity:0}
+.js .booted .node{opacity:1;transition:opacity .35s, box-shadow .15s, transform .15s}
+
+/* ── trace panel ── */
+.trace{background:var(--panel);border-left:1.5px solid var(--ink);display:flex;flex-direction:column;min-height:0}
+@media (max-width:960px){.trace{border-left:0;border-top:1.5px solid var(--ink)}}
+.trace-head{padding:16px 22px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.trace-head .who{font:600 18px/1.2 var(--sans)}
+.state{margin-left:auto;font:500 11px/1 var(--mono);padding:6px 9px;border-radius:999px;background:var(--floor);color:var(--ink-2);white-space:nowrap}
+.state.thinking{background:#FFE6D6;color:var(--signal-ink)}
+.state.done{background:#D5ECEE;color:var(--done)}
+.log{list-style:none;margin:0;padding:12px 22px;font:400 11.5px/1.75 var(--mono);color:var(--ink-2);background:#F6F7F8;border-bottom:1px solid var(--line);min-height:7.5em;max-height:12em;overflow:auto}
+.log li{white-space:pre-wrap;word-break:break-word}
+.log .k{color:var(--signal-ink)}
+.log .ok{color:var(--done)}
+.out{padding:22px 22px 28px;overflow:auto;flex:1;min-height:0}
+@media (max-width:960px){.out{overflow:visible}}
+
+/* ask box */
+.ask{border-top:1px solid var(--line);padding:12px 22px 16px;background:var(--panel)}
+.ask form{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;font:400 15px var(--sans);background:#fff;color:var(--ink)}
+.ask input:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 3px rgba(255,106,19,.22)}
+.ask button[type=submit]{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:0 14px;font-weight:600;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chips button{appearance:none;border:1px solid var(--line);background:var(--floor);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+
+/* ── outputs (agent results) ── */
+.result h2{font:700 clamp(1.5rem,2.2vw,1.9rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .5em}
+.result p{margin:0 0 .9em;max-width:60ch}
+.result .lead{font-size:18px;line-height:1.55}
+.js .result{display:none}
+.js .result.show{display:block;animation:land .35s ease-out}
+@keyframes land{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.next{appearance:none;margin-top:14px;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 14px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.next:hover{background:var(--ink);color:#fff}
+.next i{font-style:normal;font:500 11px var(--mono);color:var(--signal-ink)}
+.next:hover i{color:#FFB48A}
+.no-js-hint{display:none}
+
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:1em 0 0;font-size:15px}
+.facts dt{font:500 11.5px/1.9 var(--mono);color:var(--ink-2)}
+.facts dd{margin:0}
+
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5rem 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tl time{font:500 11.5px/1.9 var(--mono);color:var(--ink-2)}
+.tl h3{font:600 16px/1.3 var(--sans);margin:0 0 3px}
+.tl p{margin:0;font-size:15px;color:var(--ink-2)}
+.tl li.now time{color:var(--signal-ink)}
+@media (max-width:480px){.tl li{grid-template-columns:1fr;gap:2px}}
+
+.projects{display:grid;gap:12px}
+.proj{border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px 15px;background:#fff}
+.proj header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.proj h3{font:600 17px/1.3 var(--sans);margin:0}
+.proj time{font:500 11px/1 var(--mono);color:var(--ink-2)}
+.proj p{margin:.4em 0 .5em;font-size:15px}
+.proj .tags{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.proj .tags li{font:500 10.5px/1 var(--mono);padding:5px 7px;border-radius:6px;background:var(--floor);color:var(--ink-2)}
+.proj .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;gap:10px;flex-wrap:wrap}
+.proj .award{font-weight:600;color:var(--signal-ink)}
+
+.skills{display:grid;gap:16px}
+.skills section h3{font:600 15px/1.3 var(--sans);margin:0 0 8px}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:14px}
+
+.plain{margin:0;padding-left:1.1em}
+.plain li{margin-bottom:.5em}
+
+.contact a.big{display:block;font:600 clamp(1.15rem,2vw,1.45rem)/1.3 var(--sans);color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding:12px 0}
+.contact a.big:last-of-type{border-bottom:1px solid var(--line)}
+.contact a.big span{display:block;font:500 11px/1.6 var(--mono);color:var(--ink-2)}
+.contact a.big:hover{color:var(--signal-ink)}
+
+.foot-note{font:400 11px/1.6 var(--mono);color:var(--ink-2);margin-top:24px}
+
+@media (prefers-reduced-motion:reduce){
+  .node.thinking .dot::before{animation:none}
+  .js .result.show{animation:none}
+  .js .node{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">gautham<span>.</span>run</div>
+  <div class="stats" aria-live="off">
+    <span>agents <b>6</b></span>
+    <span>completed <b id="s-done">0</b>/6</span>
+    <span>handoffs <b id="s-hand">0</b></span>
+    <span>elapsed <b id="s-time">0.0s</b></span>
+  </div>
+  <button class="run" id="run" type="button" aria-pressed="false">
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>
+    <span>Run pipeline</span>
+  </button>
+</header>
+
+<main class="console">
+  <section class="stage" id="stage" aria-label="Agent graph. Each agent opens part of Gautham's story.">
+    <div class="graph" id="graph">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+    <button class="node" data-agent="profile"   style="left:16%;top:20%"><span class="dot"></span><b>Profile</b><small>who is he</small></button>
+    <button class="node" data-agent="planner"   style="left:46%;top:13%"><span class="dot"></span><b>Planner</b><small>career so far</small></button>
+    <button class="node" data-agent="toolsmith" style="left:80%;top:24%"><span class="dot"></span><b>Toolsmith</b><small>skills and stack</small></button>
+    <button class="node" data-agent="builder"   style="left:52%;top:46%"><span class="dot"></span><b>Builder</b><small>projects shipped</small></button>
+    <button class="node" data-agent="evaluator" style="left:80%;top:66%"><span class="dot"></span><b>Evaluator</b><small>wins and certs</small></button>
+    <button class="node" data-agent="courier"   style="left:56%;top:80%"><span class="dot"></span><b>Courier</b><small>get in touch</small></button>
+    </div>
+
+    <div class="intro">
+      <h1>Gautham B builds agents for the mainframe.</h1>
+      <p>Click any agent to run it, drag them around, or press Run pipeline to watch them hand off to each other.</p>
+    </div>
+  </section>
+
+  <section class="trace" aria-label="Agent output">
+    <div class="trace-head">
+      <div class="who" id="who">Orchestrator</div>
+      <span class="state" id="state">idle</span>
+    </div>
+    <ol class="log" id="log" aria-live="polite" aria-label="Agent log">
+      <li>orchestrator online. 6 agents registered.</li>
+    </ol>
+
+    <div class="out" id="out">
+
+      <article class="result show" data-for="orchestrator">
+        <h2>Welcome to mission control</h2>
+        <p class="lead">This portfolio is a small multi-agent system, because that's what I build at work. Each agent knows one part of my story.</p>
+        <p>Start with Profile, ask a question below, or run the whole pipeline.</p>
+        <button class="next" data-go="profile" type="button">Run Profile <i>→ handoff</i></button>
+      </article>
+
+      <article class="result" data-for="profile">
+        <h2>Hello, I'm Gautham</h2>
+        <p class="lead">I work where the oldest software in the bank meets the newest. I'm an Associate Systems Engineer at Tata Consultancy Services, on the Mainframe Modernization Strategic Initiative.</p>
+        <p>There I build LangGraph and LangChain agents that help engineers through the mainframe software lifecycle, and test green screens automatically with py3270. Before that I studied AI and machine learning, and I still build computer vision projects for fun. Off the keyboard, I'm usually behind a camera.</p>
+        <dl class="facts">
+          <dt>role</dt><dd>Associate Systems Engineer, TCS</dd>
+          <dt>focus</dt><dd>Agentic AI for the mainframe SDLC</dd>
+          <dt>stack</dt><dd>COBOL, CICS, DB2 and Python, LangGraph</dd>
+          <dt>degree</dt><dd>B.Tech, AI &amp; ML, Rajalakshmi Engineering College, 2025</dd>
+        </dl>
+        <button class="next" data-go="planner" type="button">Hand off to Planner <i>→ career</i></button>
+      </article>
+
+      <article class="result" data-for="planner">
+        <h2>Career so far</h2>
+        <ol class="tl">
+          <li class="now"><time>Feb 2026 to now</time><div><h3>Mainframe Modernization Strategic Initiative, TCS</h3><p>Agentic frameworks with LangGraph and LangChain across the mainframe SDLC, and py3270-based automated screen testing. Also contributing to a retail banking mainframe application.</p></div></li>
+          <li><time>Dec 2025 to Jan 2026</time><div><h3>Joined TCS for the mainframe learning programme</h3><p>COBOL batch and online, CICS, DB2, VSAM and JCL. Built an employee leave management system end to end.</p></div></li>
+          <li><time>Feb 2025</time><div><h3>1st place, HappyFox Hackathon</h3><p>Built RECampus. The win led to an interview and an offer.</p></div></li>
+          <li><time>2021 to 2025</time><div><h3>B.Tech in AI &amp; Machine Learning</h3><p>Rajalakshmi Engineering College, Chennai. CGPA 8.12. Technical head for IEEE events.</p></div></li>
+        </ol>
+        <button class="next" data-go="toolsmith" type="button">Hand off to Toolsmith <i>→ skills</i></button>
+      </article>
+
+      <article class="result" data-for="toolsmith">
+        <h2>What I work with</h2>
+        <div class="skills">
+          <section><h3>Mainframe</h3><ul><li>COBOL batch &amp; online</li><li>CICS</li><li>DB2</li><li>VSAM</li><li>JCL</li><li>py3270</li></ul></section>
+          <section><h3>AI and agents</h3><ul><li>Python</li><li>LangGraph</li><li>LangChain</li><li>PyTorch</li><li>Keras</li><li>scikit-learn</li><li>YOLO</li><li>OpenCV</li></ul></section>
+          <section><h3>Apps and data</h3><ul><li>Flask</li><li>Streamlit</li><li>JavaScript</li><li>HTML/CSS</li><li>Java</li><li>SQL</li><li>SQLite</li><li>Power BI</li></ul></section>
+        </div>
+        <button class="next" data-go="builder" type="button">Hand off to Builder <i>→ projects</i></button>
+      </article>
+
+      <article class="result" data-for="builder">
+        <h2>Projects shipped</h2>
+        <div class="projects">
+          <article class="proj"><header><h3>Employee leave management system</h3><time>Jan 2026</time></header>
+            <p>A mainframe app with CICS screens for employees and HR, routed by role, plus batch programs for logins, leave reports and payslips.</p>
+            <ul class="tags"><li>COBOL</li><li>CICS</li><li>DB2</li><li>VSAM</li><li>JCL</li></ul>
+            <div class="foot"><span>Built in the TCS mainframe programme</span></div></article>
+          <article class="proj"><header><h3>Pedestrian detection and tracking</h3><time>Apr 2025</time></header>
+            <p>Real-time detection and tracking for traffic safety, with explainable-AI views, heatmaps, zone monitoring and dwell-time analytics.</p>
+            <ul class="tags"><li>YOLOv10</li><li>DeepSORT</li><li>OpenCV</li><li>XAI</li></ul>
+            <div class="foot"><a href="https://github.com/Gautham0901/Pedestrian-Detection-System">View the code</a></div></article>
+          <article class="proj"><header><h3>RECampus</h3><time>Feb 2025</time></header>
+            <p>A campus platform with real-time chat, event scheduling, peer mentorship and AI-driven recommendations.</p>
+            <ul class="tags"><li>Flask</li><li>SQLite</li><li>JavaScript</li></ul>
+            <div class="foot"><span class="award">1st place, HappyFox Hackathon 2025</span><a href="https://github.com/Gautham0901/RECampus">View the code</a></div></article>
+          <article class="proj"><header><h3>Credit risk prediction</h3><time>ML</time></header>
+            <p>Scores a customer as good or bad credit risk with a random forest, and shows the analysis and feature importance behind it.</p>
+            <ul class="tags"><li>scikit-learn</li><li>Streamlit</li></ul>
+            <div class="foot"><a href="https://github.com/Gautham0901/Credit-Risk-Prediction">View the code</a></div></article>
+          <article class="proj"><header><h3>Rule-based Gmail processor</h3><time>Automation</time></header>
+            <p>Pulls mail through the Gmail API into SQLite and applies your own rules to label it and mark it read or unread.</p>
+            <ul class="tags"><li>Gmail API</li><li>OAuth2</li><li>SQLite</li></ul>
+            <div class="foot"><a href="https://github.com/Gautham0901/Gmail-processor">View the code</a></div></article>
+          <article class="proj"><header><h3>Face spoofing detection</h3><time>May 2024</time></header>
+            <p>Tells a real face from a photo or screen held up to the camera, in real time.</p>
+            <ul class="tags"><li>PyTorch</li><li>Computer vision</li></ul>
+            <div class="foot"><a href="https://github.com/Gautham0901/Spoofing_detection">View the code</a></div></article>
+        </div>
+        <button class="next" data-go="evaluator" type="button">Hand off to Evaluator <i>→ wins</i></button>
+      </article>
+
+      <article class="result" data-for="evaluator">
+        <h2>Wins and certificates</h2>
+        <ul class="plain">
+          <li><strong>1st place, HappyFox Hackathon 2025</strong>, out of many competing teams</li>
+          <li>Prize for a social impact project in the college design thinking competition</li>
+          <li>Elite Silver in NPTEL's Foundations of IoT Edge ML (2024)</li>
+          <li>Google Cloud Study Jam (2023)</li>
+          <li>Internship in Python with AI &amp; ML at NSIC Technical Service Centre (2023)</li>
+          <li>Technical head for IEEE events, and organiser of the gaming event at Recharge Fest '24</li>
+        </ul>
+        <button class="next" data-go="courier" type="button">Hand off to Courier <i>→ contact</i></button>
+      </article>
+
+      <article class="result contact" data-for="courier">
+        <h2>Let's talk</h2>
+        <p class="lead">I'm glad to hear about mainframe modernization, agentic AI, or anything that needs both.</p>
+        <a class="big" href="mailto:gauthamkrishna0901@gmail.com"><span>email</span>gauthamkrishna0901@gmail.com</a>
+        <a class="big" href="https://www.linkedin.com/in/gauthambgk"><span>linkedin</span>linkedin.com/in/gauthambgk</a>
+        <a class="big" href="https://github.com/Gautham0901"><span>github</span>github.com/Gautham0901</a>
+        <p class="foot-note">pipeline complete. thanks for running it.</p>
+      </article>
+    </div>
+
+    <div class="ask">
+      <form id="ask" autocomplete="off">
+        <label class="sr" for="q">Ask the orchestrator</label>
+        <input id="q" placeholder="Ask the orchestrator, e.g. what has he built?">
+        <button type="submit">Route</button>
+      </form>
+      <div class="chips">
+        <button type="button" data-q="Who is Gautham?">Who is Gautham?</button>
+        <button type="button" data-q="What has he built?">What has he built?</button>
+        <button type="button" data-q="Which tools does he use?">Which tools?</button>
+        <button type="button" data-q="How do I reach him?">How do I reach him?</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const stage = $('#graph'), wires = $('#wires'), logEl = $('#log'), out = $('#out');
+  const who = $('#who'), stateEl = $('#state');
+  const NS = 'http://www.w3.org/2000/svg';
+  const nodes = {}; document.querySelectorAll('.node').forEach(n => nodes[n.dataset.agent] = n);
+
+  const AGENTS = {
+    profile:   {name:'Profile agent',   log:[['k','load_document("resume.pdf")'],['','extracting name, role, focus'],['','resolved: Gautham B, Associate Systems Engineer @ TCS'],['ok','✓ profile ready']]},
+    planner:   {name:'Planner agent',   log:[['k','plan_timeline(since=2021)'],['','found 4 milestones across education and work'],['','ordering newest first'],['ok','✓ timeline ready']]},
+    toolsmith: {name:'Toolsmith agent', log:[['k','list_tools(scope="all")'],['','mainframe: 6 · ai: 8 · apps: 8'],['','grouping by domain'],['ok','✓ toolbelt ready']]},
+    builder:   {name:'Builder agent',   log:[['k','fetch_repos(user="Gautham0901")'],['','6 projects selected, 5 with public code'],['','attaching outcomes: 1 hackathon win'],['ok','✓ projects ready']]},
+    evaluator: {name:'Evaluator agent', log:[['k','score(achievements)'],['','1st place · HappyFox Hackathon 2025'],['','2 certifications verified'],['ok','✓ evaluation ready']]},
+    courier:   {name:'Courier agent',   log:[['k','open_channels()'],['','email · linkedin · github'],['','all channels reachable'],['ok','✓ ready to deliver your message']]}
+  };
+  const ORDER = ['profile','planner','toolsmith','builder','evaluator','courier'];
+  const EDGES = [['profile','planner'],['planner','toolsmith'],['planner','builder'],['toolsmith','builder'],['builder','evaluator'],['builder','courier'],['evaluator','courier']];
+
+  /* ── wires ── */
+  const lines = {};
+  EDGES.forEach(([a,b]) => { const l = document.createElementNS(NS,'line'); wires.appendChild(l); lines[a+'>'+b] = l; });
+  const center = n => { const s = stage.getBoundingClientRect(), r = n.getBoundingClientRect(); return [r.left - s.left + r.width/2, r.top - s.top + r.height/2]; };
+  function drawWires(){
+    EDGES.forEach(([a,b]) => { const l = lines[a+'>'+b], [x1,y1] = center(nodes[a]), [x2,y2] = center(nodes[b]);
+      l.setAttribute('x1',x1); l.setAttribute('y1',y1); l.setAttribute('x2',x2); l.setAttribute('y2',y2); });
+  }
+  const edgeOf = (a,b) => lines[a+'>'+b] || lines[b+'>'+a];
+
+  /* message pulse travelling along a wire */
+  function pulse(a, b, ms = 650){
+    return new Promise(res => {
+      const l = edgeOf(a,b); if (!l || reduce) { if (l) l.classList.add('used'); return res(); }
+      l.classList.add('hot');
+      const [x1,y1] = center(nodes[a]), [x2,y2] = center(nodes[b]);
+      const dots = [0, 120, 240].map(() => { const c = document.createElementNS(NS,'circle'); c.setAttribute('r', 4); wires.appendChild(c); return c; });
+      const t0 = performance.now();
+      const step = now => {
+        let done = true;
+        dots.forEach((c, i) => {
+          const t = Math.min(1, Math.max(0, (now - t0 - i*90) / ms)); if (t < 1) done = false;
+          const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+          c.setAttribute('cx', x1 + (x2-x1)*e); c.setAttribute('cy', y1 + (y2-y1)*e); c.setAttribute('opacity', t >= 1 ? 0 : 1 - i*.3);
+        });
+        if (!done) requestAnimationFrame(step); else { dots.forEach(c => c.remove()); l.classList.remove('hot'); l.classList.add('used'); res(); }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ── stats ── */
+  let handoffs = 0, t0 = null, timer = null; const finished = new Set();
+  const stat = () => { $('#s-done').textContent = finished.size; $('#s-hand').textContent = handoffs; };
+  function clockOn(){ if (timer) return; t0 = t0 || performance.now(); timer = setInterval(() => $('#s-time').textContent = ((performance.now() - t0)/1000).toFixed(1)+'s', 100); }
+  function clockOff(){ clearInterval(timer); timer = null; }
+
+  /* ── log ── */
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  function line(cls, text){ const li = document.createElement('li'); if (cls) li.className = cls; li.textContent = text; logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight; return li; }
+  async function typeLine(cls, text, token){
+    const li = line(cls, ''); if (reduce) { li.textContent = text; return; }
+    for (let i = 1; i <= text.length; i += 2) { if (token !== runToken) { li.textContent = text; return; } li.textContent = text.slice(0, i); await wait(8); }
+    li.textContent = text;
+  }
+
+  /* ── running an agent ── */
+  let current = null, runToken = 0, busy = false;
+  function show(id){
+    out.querySelectorAll('.result').forEach(r => r.classList.toggle('show', r.dataset.for === id));
+    out.scrollTop = 0;
+    if (matchMedia('(max-width:960px)').matches && id !== 'orchestrator') $('.trace').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+  }
+  function setState(s, label){ stateEl.className = 'state ' + s; stateEl.textContent = label || s; }
+
+  async function runAgent(id, {from, token = ++runToken} = {}){
+    clockOn();
+    if (from && from !== id) { handoffs++; stat(); line('', `handoff ${from} → ${id}`); await pulse(from, id); if (token !== runToken) return false; }
+    Object.values(nodes).forEach(n => n.classList.remove('current','thinking'));
+    const n = nodes[id]; n.classList.add('current','thinking'); current = id;
+    who.textContent = AGENTS[id].name; setState('thinking','thinking…');
+    for (const [c,t] of AGENTS[id].log) { await typeLine(c, t, token); if (token !== runToken) { n.classList.remove('thinking'); return false; } await wait(170); }
+    n.classList.remove('thinking'); n.classList.add('done'); finished.add(id); stat();
+    setState('done','done'); show(id);
+    if (finished.size === ORDER.length) clockOff();
+    return true;
+  }
+
+  /* click / keyboard on nodes (click without drag) */
+  Object.entries(nodes).forEach(([id, n]) => {
+    n.addEventListener('click', e => { if (n.dataset.dragged === '1') { n.dataset.dragged = ''; return; } stopPipeline(); runAgent(id, {from: current}); });
+  });
+  out.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; stopPipeline(); runAgent(b.dataset.go, {from: current === 'orchestrator' ? null : current}); });
+
+  /* ── run whole pipeline ── */
+  const runBtn = $('#run'); let piping = false;
+  function stopPipeline(){ if (!piping) return; piping = false; runBtn.setAttribute('aria-pressed','false'); runBtn.querySelector('span').textContent = 'Run pipeline'; runBtn.querySelector('path').setAttribute('d','M2 1l9 5-9 5z'); }
+  runBtn.addEventListener('click', async () => {
+    if (piping) { stopPipeline(); runToken++; setState('idle','paused'); Object.values(nodes).forEach(n => n.classList.remove('thinking')); return; }
+    piping = true; runBtn.setAttribute('aria-pressed','true'); runBtn.querySelector('span').textContent = 'Pause'; runBtn.querySelector('path').setAttribute('d','M2 1h3v10H2zM7 1h3v10H7z');
+    // fresh run
+    finished.clear(); handoffs = 0; t0 = null; stat(); Object.values(nodes).forEach(n => n.classList.remove('done','current'));
+    Object.values(lines).forEach(l => l.classList.remove('used','hot'));
+    logEl.innerHTML = ''; line('k','orchestrator.run(pipeline="meet-gautham")');
+    const token = ++runToken; let prev = null;
+    for (const id of ORDER) {
+      if (!piping || token !== runToken) return;
+      const ok = await runAgent(id, {from: prev, token}); if (!ok) return;
+      prev = id; await wait(900);
+    }
+    if (piping && token === runToken) { line('ok','pipeline complete · 6/6 agents · '+handoffs+' handoffs'); stopPipeline(); }
+  });
+
+  /* ── ask the orchestrator: keyword router ── */
+  const ROUTES = [
+    ['courier',  /(contact|reach|email|mail|hire|linkedin|talk|connect|phone)/],
+    ['builder',  /(project|built|build|made|work on|portfolio|code|repo|github|app)/],
+    ['toolsmith',/(skill|tool|stack|tech|language|cobol|python|langgraph|know)/],
+    ['evaluator',/(award|win|won|hackathon|cert|achiev|prize)/],
+    ['planner',  /(career|experience|job|tcs|timeline|history|education|college|degree|study)/],
+    ['profile',  /(who|about|gautham|yourself|intro|hello|hi\b)/]
+  ];
+  async function ask(q){
+    const text = q.trim(); if (!text) return;
+    stopPipeline();
+    line('', '› "' + text.slice(0,80) + '"');
+    const hit = ROUTES.find(([, re]) => re.test(text.toLowerCase()));
+    const target = hit ? hit[0] : 'profile';
+    await typeLine('k', `router: intent → ${target}${hit ? '' : ' (no confident match, defaulting)'}`, runToken);
+    runAgent(target, {from: current && current !== target ? current : null});
+  }
+  $('#ask').addEventListener('submit', e => { e.preventDefault(); const i = $('#q'); ask(i.value); i.value = ''; });
+  document.querySelectorAll('.chips [data-q]').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+
+  /* ── dragging nodes ── */
+  Object.values(nodes).forEach(n => {
+    let sx, sy, ox, oy, moved = false, id = null;
+    n.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return; id = e.pointerId; moved = false;
+      const s = stage.getBoundingClientRect(); sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(n.style.left) / 100 * s.width; oy = parseFloat(n.style.top) / 100 * s.height;
+    });
+    n.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved) { moved = true; n.setPointerCapture(id); n.classList.add('dragging'); }
+      const s = stage.getBoundingClientRect();
+      const x = Math.min(s.width - 40, Math.max(40, ox + dx)), y = Math.min(s.height - 30, Math.max(30, oy + dy));
+      n.style.left = (x / s.width * 100) + '%'; n.style.top = (y / s.height * 100) + '%';
+      drawWires();
+    });
+    const end = e => { if (e.pointerId !== id) return; id = null; if (moved) { n.dataset.dragged = '1'; n.classList.remove('dragging'); } };
+    n.addEventListener('pointerup', end); n.addEventListener('pointercancel', end);
+  });
+
+  /* ── boot: one orchestrated entrance ── */
+  addEventListener('resize', drawWires);
+  if (document.fonts) document.fonts.ready.then(drawWires);
+  drawWires();
+  (async () => {
+    if (reduce) { stage.classList.add('booted'); return; }
+    Object.values(lines).forEach(l => l.style.opacity = 0);
+    stage.classList.add('booted');
+    const ns = ORDER.map(id => nodes[id]);
+    ns.forEach(n => n.style.opacity = 0);
+    for (const n of ns) { n.style.opacity = 1; await wait(110); }
+    for (const l of Object.values(lines)) { l.style.transition = 'opacity .3s'; l.style.opacity = 1; await wait(60); }
+    ns.forEach(n => n.style.opacity = '');
+    line('', 'awaiting a task. click an agent or press Run pipeline.');
+  })();
+})();
+</script>
+</body>
+</html>
