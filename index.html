@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gautham B · Mainframe and agentic AI engineer</title>
+<meta name="description" content="Gautham B, Associate Systems Engineer at TCS, building agentic AI for the mainframe software lifecycle. Projects in computer vision, ML and COBOL/CICS.">
+<meta property="og:title" content="Gautham B · Mainframe and agentic AI engineer">
+<meta property="og:description" content="Building agentic AI for the mainframe SDLC. COBOL, CICS, DB2, LangGraph, computer vision.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* amber phosphor terminal */
+  --crt:#000;
+  --t-green:#FFB000;   /* main phosphor (amber) */
+  --t-turq:#FFC54A;    /* values */
+  --t-blue:#C9822A;    /* labels, dimmer amber */
+  --t-white:#FFE6B8;   /* highlight */
+  --t-yellow:#FFD36B;  /* PF keys */
+  --t-red:#FF5E4D;
+  --t-pink:#FF9A5C;
+  /* orange-bar continuous form */
+  --paper:#F4F2EE;
+  --sheet:#FFFEFB;
+  --band:#FCE8CC;
+  --ink:#2A1E14;
+  --ink-soft:#6B5848;
+  --rule:#E5C69B;
+  --link:#B04A00;
+
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--t-yellow);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--link)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───────────── Terminal hero ───────────── */
+.crt{background:var(--crt);color:var(--t-green);font-family:var(--mono);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  padding:clamp(14px,2.4vw,32px) clamp(14px,3vw,40px);position:relative;overflow:hidden}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.crt *{text-shadow:0 0 6px currentColor}
+.screen{width:100%;max-width:80ch;margin:0 auto;flex:1;display:flex;flex-direction:column;font-size:clamp(13px,1.45vw,17px);line-height:1.55}
+.row{display:flex;justify-content:space-between;gap:1ch;white-space:nowrap}
+.blue{color:var(--t-blue)}.turq{color:var(--t-turq)}.white{color:var(--t-white)}.yellow{color:var(--t-yellow)}.red{color:var(--t-red)}.pink{color:var(--t-pink)}
+.titlebar{border-bottom:1px dashed rgba(201,130,42,.5);padding-bottom:.3em}
+.titlebar .mid{overflow:hidden;text-overflow:clip}
+.boot{margin:1.2em 0 .4em;color:var(--t-green);min-height:4.65em}
+.boot p{margin:0}
+.name{text-shadow:0 0 14px rgba(255,176,0,.35)!important;font-weight:700;color:var(--t-white);font-size:clamp(2.6rem,9.5vw,6.4rem);line-height:.95;letter-spacing:-.02em;margin:.25em 0 .35em;white-space:normal}
+.name span{display:block}
+.fields{margin:0;display:grid;grid-template-columns:max-content 1fr;column-gap:1ch;row-gap:.15em}
+.fields dt{color:var(--t-blue);white-space:pre}
+.fields dd{margin:0;color:var(--t-turq)}
+.cmd{margin-top:1.4em;display:flex;align-items:baseline;gap:1ch;flex-wrap:wrap}
+.cmd label{color:var(--t-blue);white-space:nowrap}
+.cmd input{flex:1;min-width:12ch;background:transparent;border:0;border-bottom:1px solid rgba(255,197,74,.5);color:var(--t-white);
+  font:inherit;text-transform:uppercase;caret-color:var(--t-green);padding:0 .2ch;text-shadow:0 0 6px currentColor}
+.cmd input:focus{outline:none;border-bottom-color:var(--t-yellow)}
+.msg{min-height:1.55em;margin-top:.35em;color:var(--t-white)}
+.msg.err{color:var(--t-red)}
+.opts{margin-top:.6em;color:var(--t-green)}
+.opts button{all:unset;cursor:pointer;color:var(--t-white);text-decoration:underline;text-decoration-color:rgba(255,230,184,.35);text-underline-offset:3px}
+.opts button:hover{text-decoration-color:currentColor}
+.opts button:focus-visible{outline:2px solid var(--t-yellow);outline-offset:2px}
+.pf{margin-top:auto;padding-top:1.4em;display:flex;flex-wrap:wrap;gap:.4em 2.2ch;border-top:1px dashed rgba(201,130,42,.5)}
+.pf a{color:var(--t-blue);text-decoration:none;white-space:nowrap}
+.pf a b{color:var(--t-yellow);font-weight:500}
+.pf a:hover span{color:var(--t-white)}
+.cursor{display:inline-block;width:.6em;height:1.05em;background:var(--t-green);vertical-align:-.15em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+.reveal{opacity:0;transition:opacity .5s ease}
+.on .reveal{opacity:1}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transition:none}}
+
+/* Sticky PF bar once the hero is gone */
+.pfbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--crt);font:500 13px/1 var(--mono);display:flex;justify-content:center;flex-wrap:wrap;gap:.5em 2.4ch;padding:10px 14px;
+  transform:translateY(100%);transition:transform .25s ease}
+.pfbar.show{transform:none}
+.pfbar a{color:var(--t-blue);text-decoration:none}
+.pfbar a b{color:var(--t-yellow);font-weight:500}
+.pfbar a:hover{color:var(--t-white)}
+@media (prefers-reduced-motion:reduce){.pfbar{transition:none}}
+
+/* ───────────── Paper sections ───────────── */
+.paper{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
+.paper + .paper{padding-top:0}
+h2{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--sans);letter-spacing:-.01em;margin:0 0 .6em}
+.lede{max-width:62ch;font-size:1.15rem;line-height:1.65;margin:0}
+.lede + .lede{margin-top:1em}
+.two{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(20px,5vw,64px)}
+@media (max-width:760px){.two{grid-template-columns:1fr;gap:8px}}
+
+/* Timeline: a genuine sequence */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.tl li{position:relative;padding:0 0 1.9em 1.6em;max-width:64ch}
+.tl li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--link)}
+.tl li.now::before{background:var(--link)}
+.tl time{font:500 .9rem/1.4 var(--mono);color:var(--ink-soft)}
+.tl h3{font:600 1.15rem/1.35 var(--sans);margin:.15em 0 .3em}
+.tl p{margin:0;color:var(--ink)}
+
+/* Green-bar printout */
+.printout{position:relative;margin-top:1.6em;padding:0 clamp(30px,4vw,46px);
+  background:
+    radial-gradient(circle at 50% 50%, #dcd6cc 0 5px, transparent 5.5px) left top/clamp(30px,4vw,46px) 32px repeat-y,
+    radial-gradient(circle at 50% 50%, #dcd6cc 0 5px, transparent 5.5px) right top/clamp(30px,4vw,46px) 32px repeat-y,
+    var(--sheet);
+  box-shadow:0 1px 0 var(--rule),0 -1px 0 var(--rule)}
+.printout::before,.printout::after{content:"";position:absolute;top:0;bottom:0;width:1px;border-left:1px dashed var(--rule)}
+.printout::before{left:clamp(30px,4vw,46px)}.printout::after{right:clamp(30px,4vw,46px)}
+.jobcard{font:500 clamp(.78rem,1.4vw,.95rem)/1.5 var(--mono);color:var(--ink-soft);padding:1.1em clamp(14px,2.5vw,28px);margin:0;overflow-x:auto;white-space:pre}
+.step{padding:1.4em clamp(14px,2.5vw,28px) 1.5em}
+.step:nth-of-type(odd){background:var(--band)}
+.step .jcl{font:500 clamp(.78rem,1.4vw,.92rem)/1.4 var(--mono);color:var(--ink-soft);margin:0 0 .5em;display:flex;justify-content:space-between;gap:1ch;flex-wrap:wrap}
+.step h3{font:600 1.3rem/1.3 var(--sans);margin:0 0 .35em}
+.step p{margin:0;max-width:66ch}
+.step .stack{margin-top:.6em;font-size:.95rem;color:var(--ink-soft)}
+.step .rc{margin-top:.7em;font:500 .88rem/1.45 var(--mono);color:var(--ink)}
+.step .rc a{margin-left:1ch}
+.endjob{font:500 clamp(.78rem,1.4vw,.92rem)/1.5 var(--mono);color:var(--ink-soft);padding:1em clamp(14px,2.5vw,28px) 1.2em;margin:0;white-space:pre-wrap}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:28px 40px;margin:0}
+.skills div{border-top:2px solid var(--ink);padding-top:.7em}
+.skills dt{font-weight:600;margin-bottom:.35em}
+.skills dd{margin:0;color:var(--ink-soft)}
+.plain{margin:0;padding-left:1.1em;max-width:64ch}
+.plain li{margin-bottom:.45em}
+
+/* Contact terminal */
+.sign{background:var(--crt);font-family:var(--mono);color:var(--t-green);padding:clamp(48px,7vw,88px) clamp(20px,5vw,56px) clamp(80px,10vw,120px)}
+.sign *{text-shadow:0 0 6px currentColor}
+.sign .inner{max-width:80ch;margin:0 auto;font-size:clamp(14px,1.5vw,17px);line-height:1.7}
+.sign h2{font:700 clamp(1.8rem,4.5vw,3rem)/1.1 var(--mono);color:var(--t-white);margin:.4em 0 .6em}
+.sign p{margin:0}
+.sign a{color:var(--t-turq)}
+.sign a:hover{color:var(--t-white)}
+.sign dl{display:grid;grid-template-columns:max-content 1fr;column-gap:1ch;row-gap:.2em;margin:1.2em 0 1.6em}
+.sign dt{color:var(--t-blue);white-space:pre}
+.sign dd{margin:0;overflow-wrap:anywhere}
+.sign small{display:block;margin-top:2.4em;color:var(--t-blue);font-size:.85em}
+
+@media (max-width:600px){
+  .titlebar .mid{display:none}
+  .fields{grid-template-columns:1fr}
+  .fields dt{margin-top:.5em}
+  .sign dl{grid-template-columns:1fr}
+  .sign dt{margin-top:.5em}
+}
+
+/* ───────────── Motion layer ───────────── */
+.crt::after{background:
+  repeating-linear-gradient(to bottom,rgba(255,190,90,.035) 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.6) 100%)}
+.crt::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,30%) var(--my,35%),rgba(255,140,0,.11),transparent 62%)}
+.screen{position:relative;z-index:1;transform-origin:50% 45%}
+.js .screen{animation:poweron .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes poweron{
+  0%{transform:scale(.5,.003);filter:brightness(8)}
+  35%{transform:scale(1,.003);filter:brightness(5)}
+  70%{transform:scale(1,1.015);filter:brightness(1.8)}
+  100%{transform:none;filter:none}}
+.name span{white-space:pre}
+.name .scr{color:var(--t-blue)}
+
+/* Line printer */
+.printer{position:relative;z-index:2;margin:1.6em -8px 0;height:64px;border-radius:12px 12px 4px 4px;
+  background:linear-gradient(180deg,#3a2f28,#1b1511 70%);box-shadow:0 10px 18px -10px rgba(42,30,20,.55);
+  display:flex;align-items:center;justify-content:space-between;padding:0 22px 10px;font:500 12px/1 var(--mono);color:#C9822A}
+.printer .slot{position:absolute;left:28px;right:28px;bottom:9px;height:5px;background:#000;border-radius:3px}
+.printer .head{position:absolute;bottom:7px;left:28px;width:34px;height:9px;border-radius:2px;background:#6b5848}
+.printer .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4a3010;margin-right:8px;vertical-align:-1px}
+.printer.busy .led{background:#FFB000;box-shadow:0 0 8px #FFB000;animation:blink .35s steps(1) infinite}
+.printer.busy .head{animation:carriage .32s ease-in-out infinite alternate}
+@keyframes carriage{to{left:calc(100% - 62px)}}
+.printer + .printout{margin-top:-4px}
+.js .printout > *{clip-path:inset(0 0 100% 0)}
+.js .printout > .inked{clip-path:inset(0 0 0 0);transition:clip-path .5s steps(8,end)}
+
+/* Timeline fills as you scroll */
+.tl{position:relative}
+.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:calc(var(--p,0) * 100%);background:var(--link)}
+.tl li{transition:opacity .3s}
+.tl li.lit::before{background:var(--link)}
+
+@media (prefers-reduced-motion:reduce){
+  .js .screen{animation:none}
+  .js .printout > *{clip-path:none}
+  .printer .head,.printer .led{animation:none!important}
+  .tl::after{height:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="crt" id="top">
+  <div class="screen" id="screen">
+    <div class="row titlebar">
+      <span class="white">GAUTHAM-B</span>
+      <span class="mid blue">─── Portfolio panel ───</span>
+      <span class="turq" id="clock">00:00</span>
+    </div>
+
+    <div class="boot" aria-hidden="true" id="boot"></div>
+
+    <div class="reveal">
+      <h1 class="name" aria-label="Gautham B."><span aria-hidden="true" data-text="Gautham">Gautham</span><span aria-hidden="true" data-text="B.">B.</span></h1>
+
+      <dl class="fields">
+        <dt>Role . . . . . :</dt><dd>Associate Systems Engineer, Tata Consultancy Services</dd>
+        <dt>Building . . . :</dt><dd>Agentic AI for the mainframe software lifecycle</dd>
+        <dt>Speaks . . . . :</dt><dd>COBOL, CICS, DB2, JCL &nbsp;and&nbsp; Python, LangGraph, PyTorch</dd>
+        <dt>Trained in . . :</dt><dd>B.Tech, AI &amp; ML, Rajalakshmi Engineering College, 2025</dd>
+        <dt>Status . . . . :</dt><dd class="white">READY</dd>
+      </dl>
+
+      <form class="cmd" id="cmdform" autocomplete="off">
+        <label for="cmd">Command ===&gt;</label>
+        <input id="cmd" name="cmd" spellcheck="false" aria-describedby="msg" placeholder="">
+      </form>
+      <div class="msg" id="msg" role="status" aria-live="polite">Type a command and press Enter, or pick one below.</div>
+      <div class="opts">Commands: <button data-cmd="WORK">WORK</button>&nbsp; <button data-cmd="PROJECTS">PROJECTS</button>&nbsp; <button data-cmd="SKILLS">SKILLS</button>&nbsp; <button data-cmd="CONTACT">CONTACT</button>&nbsp; <button data-cmd="SUBMIT">SUBMIT</button>&nbsp; <button data-cmd="HELP">HELP</button></div>
+    </div>
+
+    <nav class="pf reveal" aria-label="Sections">
+      <a href="#work"><b>PF3</b>=<span>Work</span></a>
+      <a href="#projects"><b>PF5</b>=<span>Projects</span></a>
+      <a href="#skills"><b>PF7</b>=<span>Skills</span></a>
+      <a href="#contact"><b>PF9</b>=<span>Contact</span></a>
+      <a href="https://github.com/Gautham0901"><b>PF12</b>=<span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<nav class="pfbar" id="pfbar" aria-label="Quick navigation">
+  <a href="#top"><b>PF1</b>=Top</a>
+  <a href="#work"><b>PF3</b>=Work</a>
+  <a href="#projects"><b>PF5</b>=Projects</a>
+  <a href="#skills"><b>PF7</b>=Skills</a>
+  <a href="#contact"><b>PF9</b>=Contact</a>
+</nav>
+
+<main>
+  <section class="paper" aria-labelledby="about-h">
+    <div class="two">
+      <h2 id="about-h">Hello</h2>
+      <div>
+        <p class="lede">I work where the oldest software in the bank meets the newest. By day I'm on TCS's Mainframe Modernization Strategic Initiative, building LangGraph and LangChain agents that help engineers move through the mainframe SDLC, and testing green screens automatically with py3270.</p>
+        <p class="lede">Before that I studied AI and machine learning, which is where the computer vision, liveness detection and recommendation projects below come from. I like building things people actually use, and I'm usually learning a new tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" id="work" aria-labelledby="work-h">
+    <div class="two">
+      <h2 id="work-h">Work so far</h2>
+      <ol class="tl">
+        <li>
+          <time>2021 to 2025</time>
+          <h3>B.Tech in Artificial Intelligence &amp; Machine Learning</h3>
+          <p>Rajalakshmi Engineering College, Chennai. CGPA 8.12. Technical head for IEEE events, and organiser of the gaming event at Recharge Fest '24.</p>
+        </li>
+        <li>
+          <time>Feb 2025</time>
+          <h3>1st place, HappyFox Hackathon</h3>
+          <p>Built RECampus, a campus platform with real-time chat, events, peer mentoring and AI recommendations. The win led to an interview and an offer.</p>
+        </li>
+        <li>
+          <time>Dec 2025 to Jan 2026</time>
+          <h3>Joined TCS for the mainframe learning programme</h3>
+          <p>Associate Systems Engineer. Trained on COBOL batch and online programs, CICS, DB2, VSAM and JCL, and built an employee leave management system end to end.</p>
+        </li>
+        <li class="now">
+          <time>Feb 2026 to now</time>
+          <h3>Mainframe Modernization Strategic Initiative, TCS</h3>
+          <p>Building agentic frameworks with LangGraph and LangChain across the mainframe SDLC, and py3270-based automated screen testing. Also contributing to a retail banking mainframe application.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="paper" id="projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">Projects</h2>
+    <p class="lede">Printed the way a mainframe hands you a job log: one step per project, with the outcome as its return code. Type SUBMIT in the terminal to run it again.</p>
+
+    <div class="printer" id="printer" aria-hidden="true">
+      <span><span class="led"></span><span id="pstat">LINE PRINTER 01 · READY</span></span>
+      <span>SYSOUT=X</span>
+      <span class="slot"></span><span class="head"></span>
+    </div>
+    <div class="printout" id="printout">
+<pre class="jobcard" aria-hidden="true">//GAUTHAMB JOB (PORTFOLIO),'G. B',CLASS=A,MSGCLASS=X,NOTIFY=&amp;SYSUID
+//*  SELECTED WORK, NEWEST FIRST</pre>
+
+      <article class="step">
+        <div class="jcl" aria-hidden="true"><span>//LEAVEMGT EXEC PGM=COBOL,REGION=0M</span><span>JAN 2026</span></div>
+        <h3>Employee leave management system</h3>
+        <p>A mainframe application with online CICS screens for employees and HR, routed by role, plus batch programs that create logins, report on leave and process payslips.</p>
+        <p class="stack">COBOL, CICS, DB2, VSAM, JCL</p>
+        <p class="rc">RC=0000 &nbsp;Built during the TCS mainframe programme</p>
+      </article>
+
+      <article class="step">
+        <div class="jcl" aria-hidden="true"><span>//PEDDET   EXEC PGM=YOLOV10</span><span>APR 2025</span></div>
+        <h3>Pedestrian detection and tracking</h3>
+        <p>Real-time detection and tracking for traffic safety analysis, with explainable-AI views of why the model fired. Comes with a desktop app, a web UI, a Streamlit dashboard, heatmaps, zone monitoring and dwell-time analytics.</p>
+        <p class="stack">Python, YOLOv8/v10, DeepSORT, OpenCV, XAI, CrowdHuman</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Pedestrian-Detection-System">View the code</a></p>
+      </article>
+
+      <article class="step">
+        <div class="jcl" aria-hidden="true"><span>//RECAMPUS EXEC PGM=FLASK</span><span>FEB 2025</span></div>
+        <h3>RECampus</h3>
+        <p>A full-stack campus platform that puts real-time chat, event scheduling, peer mentorship and AI-driven content recommendations in one place.</p>
+        <p class="stack">Flask, SQLite, JavaScript, HTML/CSS</p>
+        <p class="rc">RC=0000 &nbsp;1st place, HappyFox Hackathon 2025 <a href="https://github.com/Gautham0901/RECampus">View the code</a></p>
+      </article>
+
+      <article class="step">
+        <div class="jcl" aria-hidden="true"><span>//CREDRISK EXEC PGM=RANDFRST</span><span>ML</span></div>
+        <h3>Credit risk prediction</h3>
+        <p>A Streamlit app that scores a customer as good or bad credit risk with a random forest, and shows the data analysis and feature importance behind the call.</p>
+        <p class="stack">Python, scikit-learn, Streamlit</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Credit-Risk-Prediction">View the code</a></p>
+      </article>
+
+      <article class="step">
+        <div class="jcl" aria-hidden="true"><span>//GMAILRUL EXEC PGM=PYTHON</span><span>AUTOMATION</span></div>
+        <h3>Rule-based Gmail processor</h3>
+        <p>Fetches mail through the Gmail API, stores it in SQLite, and applies your own rules (sender, subject, body, date; all or any) to label messages and mark them read or unread.</p>
+        <p class="stack">Python, Gmail API, OAuth2, SQLite</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Gmail-processor">View the code</a></p>
+      </article>
+
+      <article class="step">
+        <div class="jcl" aria-hidden="true"><span>//LIVENESS EXEC PGM=PYTORCH</span><span>MAY 2024</span></div>
+        <h3>Face spoofing detection</h3>
+        <p>Tells a real face from a photo or screen held up to the camera, in real time. Includes the data collection and training pipeline.</p>
+        <p class="stack">Python, PyTorch, Computer vision</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Spoofing_detection">View the code</a></p>
+      </article>
+
+      <article class="step">
+        <div class="jcl" aria-hidden="true"><span>//RAGAID   EXEC PGM=LSTM</span><span>ML</span></div>
+        <h3>Carnatic ragam identification</h3>
+        <p>An LSTM that predicts the ragam of a musical phrase, so beginners in Indian classical music can learn to recognise them.</p>
+        <p class="stack">Python, Keras, LSTM</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Song-Recommendation-Project">View the code</a></p>
+      </article>
+
+<pre class="endjob" aria-hidden="true">IEF404I GAUTHAMB - ENDED
+$HASP395 GAUTHAMB ENDED - RC=0000</pre>
+    </div>
+  </section>
+
+  <section class="paper" id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">What I work with</h2>
+    <dl class="skills">
+      <div><dt>Mainframe</dt><dd>COBOL (batch and online), CICS, DB2, VSAM, JCL, py3270</dd></div>
+      <div><dt>AI and agents</dt><dd>Python, LangGraph, LangChain, PyTorch, Keras, scikit-learn, YOLO, OpenCV</dd></div>
+      <div><dt>Apps and data</dt><dd>Flask, Streamlit, JavaScript, HTML/CSS, Java, SQL, SQLite, Power BI</dd></div>
+    </dl>
+  </section>
+
+  <section class="paper" aria-labelledby="more-h">
+    <div class="two">
+      <h2 id="more-h">Also</h2>
+      <ul class="plain">
+        <li>Elite Silver in NPTEL's Foundations of IoT Edge ML (2024)</li>
+        <li>Google Cloud Study Jam (2023)</li>
+        <li>Prize for a social impact project in my college's design thinking competition</li>
+        <li>Internship in Python with AI &amp; ML at NSIC Technical Service Centre (2023)</li>
+        <li>Off the keyboard, I'm usually behind a camera</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="sign" id="contact">
+  <div class="inner">
+    <p class="blue">LOGOFF requested. Before you go:</p>
+    <h2>Let's talk.</h2>
+    <p>I'm glad to hear about mainframe modernization, agentic AI, or anything that needs both.</p>
+    <dl>
+      <dt>Email . . . :</dt><dd><a href="mailto:gauthamkrishna0901@gmail.com">gauthamkrishna0901@gmail.com</a></dd>
+      <dt>LinkedIn  . :</dt><dd><a href="https://www.linkedin.com/in/gauthambgk">linkedin.com/in/gauthambgk</a></dd>
+      <dt>GitHub  . . :</dt><dd><a href="https://github.com/Gautham0901">github.com/Gautham0901</a></dd>
+    </dl>
+    <p>READY <span class="cursor" aria-hidden="true"></span></p>
+    <small>© <span id="yr">2026</span> Gautham B. Served by GitHub Pages.</small>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const screen = $('screen'), boot = $('boot');
+  const pad = n => String(n).padStart(2,'0');
+  const tick = () => { const d = new Date(); $('clock').textContent = pad(d.getHours())+':'+pad(d.getMinutes()); };
+  tick(); setInterval(tick, 15000);
+  $('yr').textContent = new Date().getFullYear();
+
+  /* Phosphor glow follows the pointer */
+  const crt = $('top');
+  crt.addEventListener('pointermove', e => {
+    const r = crt.getBoundingClientRect();
+    crt.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    crt.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  /* Name decodes out of mainframe noise */
+  const GLYPHS = '#@$%&*0123456789ABCDEF¬¦<>=+/\\';
+  function decode(el, delay){
+    const target = el.dataset.text; let frame = 0;
+    const settle = target.split('').map((_, i) => 6 + i * 3 + Math.floor(Math.random() * 4));
+    const step = () => {
+      let html = '';
+      target.split('').forEach((ch, i) => {
+        if (frame >= settle[i] || ch === ' ') html += ch;
+        else html += '<span class="scr">' + GLYPHS[Math.floor(Math.random() * GLYPHS.length)].replace('<','&lt;').replace('>','&gt;') + '</span>';
+      });
+      el.innerHTML = html;
+      if (frame++ < Math.max(...settle)) setTimeout(step, 45); else el.textContent = target;
+    };
+    setTimeout(step, delay);
+  }
+
+  /* One page-load sequence: power on, logon messages, panel, name decode */
+  const lines = [
+    ['green','IKJ56455I GUEST LOGON IN PROGRESS AT TERMINAL 3270'],
+    ['green','ICH70001I LAST ACCESS AT '+new Date().toTimeString().slice(0,8)],
+    ['white','*** PORTFOLIO PANEL LOADED ***']
+  ];
+  const nameParts = document.querySelectorAll('.name [data-text]');
+  const show = () => {
+    screen.classList.add('on');
+    if (!reduce) nameParts.forEach((el, i) => decode(el, 120 + i * 260));
+  };
+  if (reduce) {
+    lines.forEach(([c,t]) => { const p = document.createElement('p'); p.className = c; p.textContent = t; boot.appendChild(p); });
+    show();
+  } else {
+    nameParts.forEach(el => el.textContent = ' '.repeat(el.dataset.text.length));
+    let i = 0;
+    const next = () => {
+      if (i >= lines.length) { setTimeout(show, 160); return; }
+      const [c,t] = lines[i++]; const p = document.createElement('p'); p.className = c; boot.appendChild(p);
+      let k = 0; const type = () => { p.textContent = t.slice(0, ++k); k < t.length ? setTimeout(type, 12) : setTimeout(next, 120); }; type();
+    };
+    setTimeout(next, 850); // after the power-on
+  }
+
+  /* Line printer: projects print as they scroll into view */
+  const printer = $('printer'), pstat = $('pstat'), printout = $('printout');
+  const pages = [...printout.children];
+  let printing = false;
+  function runPrint(){
+    if (printing) return; printing = true;
+    if (reduce) { pages.forEach(p => p.classList.add('inked')); printing = false; return; }
+    pages.forEach(p => p.classList.remove('inked'));
+    printer.classList.add('busy');
+    let n = 0;
+    const next = () => {
+      if (n >= pages.length) {
+        printer.classList.remove('busy'); pstat.textContent = 'LINE PRINTER 01 · '+pages.length+' PAGES · RC=0000'; printing = false; return;
+      }
+      pages[n].classList.add('inked');
+      pstat.textContent = 'LINE PRINTER 01 · PRINTING ' + (n + 1) + '/' + pages.length;
+      n++; setTimeout(next, n === 1 ? 380 : 430);
+    };
+    next();
+  }
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { runPrint(); obs.disconnect(); }
+  }, {threshold: 0.12}).observe(printout);
+
+  /* Timeline fills as you read down it */
+  const tl = document.querySelector('.tl'), items = [...tl.children];
+  const fill = () => {
+    const r = tl.getBoundingClientRect(), mark = innerHeight * 0.62;
+    const p = Math.min(1, Math.max(0, (mark - r.top) / r.height));
+    tl.style.setProperty('--p', p.toFixed(3));
+    items.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top + 10 < mark));
+  };
+  if (!reduce) { addEventListener('scroll', fill, {passive:true}); addEventListener('resize', fill); fill(); }
+  else items.forEach(li => li.classList.add('lit'));
+
+  /* Command line */
+  const form = $('cmdform'), input = $('cmd'), msg = $('msg');
+  const go = id => $(id).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  function say(t, err){ msg.textContent = t; msg.classList.toggle('err', !!err); }
+  const commands = {
+    WORK:     () => { say('WORK selected.'); go('work'); },
+    PROJECTS: () => { say('PROJECTS selected.'); go('projects'); },
+    SKILLS:   () => { say('SKILLS selected.'); go('skills'); },
+    CONTACT:  () => { say('CONTACT selected.'); go('contact'); },
+    GITHUB:   () => { say('Opening GitHub.'); location.href = 'https://github.com/Gautham0901'; },
+    SUBMIT:   () => { say('JOB GAUTHAMB SUBMITTED. Watch the printer.'); go('projects'); setTimeout(runPrint, reduce ? 0 : 700); },
+    WHOAMI:   () => say('GAUTHAM B. Mainframe by day, agents by design, camera on weekends.'),
+    DATE:     () => say(new Date().toDateString().toUpperCase()),
+    CLEAR:    () => { boot.innerHTML = ''; say(''); },
+    COFFEE:   () => say('IKJ56500I COMMAND COFFEE NOT FOUND. TRY FILTER KAAPI.', true),
+    HELP:     () => say('Try WORK, PROJECTS, SKILLS, CONTACT, SUBMIT, WHOAMI, GITHUB, CLEAR.'),
+    LOGOFF:   () => { say('LOGOFF requested.'); go('contact'); }
+  };
+  const alias = {W:'WORK',P:'PROJECTS',S:'SKILLS',C:'CONTACT',H:'HELP','?':'HELP',JOBS:'PROJECTS',EXP:'WORK',EXPERIENCE:'WORK',ABOUT:'WHOAMI',MAIL:'CONTACT',EMAIL:'CONTACT',SUB:'SUBMIT',TEA:'COFFEE',CLS:'CLEAR'};
+  function run(raw){
+    const c = raw.trim().toUpperCase();
+    if (!c) { say('Type a command and press Enter, or pick one below.'); return; }
+    const key = commands[c] ? c : alias[c];
+    if (key) commands[key]();
+    else say('INVALID COMMAND "' + c.slice(0,20) + '". Type HELP to see what works.', true);
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
+  document.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => run(b.dataset.cmd)));
+
+  /* Sticky PF bar after the terminal scrolls away */
+  const bar = $('pfbar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), {threshold: 0.05}).observe(crt);
+})();
+</script>
+</body>
+</html>
