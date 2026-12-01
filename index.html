@@ -50,7 +50,7 @@ a:hover{text-decoration-thickness:2px}
 .crt::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
 .crt *{text-shadow:0 0 6px currentColor}
-.screen{width:100%;max-width:80ch;margin:0 auto;flex:1;display:flex;flex-direction:column;font-size:clamp(13px,1.45vw,17px);line-height:1.55}
+.screen{width:100%;max-width:132ch;margin:0 auto;flex:1;display:flex;flex-direction:column;font-size:clamp(13px,1.2vw,18px);line-height:1.55}
 .row{display:flex;justify-content:space-between;gap:1ch;white-space:nowrap}
 .blue{color:var(--t-blue)}.turq{color:var(--t-turq)}.white{color:var(--t-white)}.yellow{color:var(--t-yellow)}.red{color:var(--t-red)}.pink{color:var(--t-pink)}
 .titlebar{border-bottom:1px dashed rgba(201,130,42,.5);padding-bottom:.3em}
@@ -94,7 +94,7 @@ a:hover{text-decoration-thickness:2px}
 @media (prefers-reduced-motion:reduce){.pfbar{transition:none}}
 
 /* ───────────── Paper sections ───────────── */
-.paper{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
+.paper{max-width:1320px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
 .paper + .paper{padding-top:0}
 h2{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--sans);letter-spacing:-.01em;margin:0 0 .6em}
 .lede{max-width:62ch;font-size:1.15rem;line-height:1.65;margin:0}
@@ -142,7 +142,7 @@ h2{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--sans);letter-spacing:-.01em;ma
 /* Contact terminal */
 .sign{background:var(--crt);font-family:var(--mono);color:var(--t-green);padding:clamp(48px,7vw,88px) clamp(20px,5vw,56px) clamp(80px,10vw,120px)}
 .sign *{text-shadow:0 0 6px currentColor}
-.sign .inner{max-width:80ch;margin:0 auto;font-size:clamp(14px,1.5vw,17px);line-height:1.7}
+.sign .inner{max-width:132ch;margin:0 auto;font-size:clamp(14px,1.5vw,17px);line-height:1.7}
 .sign h2{font:700 clamp(1.8rem,4.5vw,3rem)/1.1 var(--mono);color:var(--t-white);margin:.4em 0 .6em}
 .sign p{margin:0}
 .sign a{color:var(--t-turq)}
@@ -202,6 +202,34 @@ h2{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--sans);letter-spacing:-.01em;ma
   .printer .head,.printer .led{animation:none!important}
   .tl::after{height:100%}
 }
+
+/* ───────────── Wide screens ───────────── */
+@media (min-width:1100px){
+  .hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6ch;align-items:end;margin-top:auto}
+  .hero .name{font-size:clamp(5rem,8.6vw,9.5rem);margin:0}
+  .hero .name span{line-height:.92}
+  .panel{padding-bottom:.6em}
+  .boot{min-height:auto}
+}
+@media (min-width:960px){
+  .step{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  .step .jcl{grid-column:1/-1}
+  .step .meta{padding-top:.35em;border-left:1px dashed var(--rule);padding-left:24px}
+  .step .meta .stack{margin-top:0}
+}
+
+/* PF keys */
+.pf a,.pfbar a{cursor:pointer}
+.pf a.hit b,.pfbar a.hit b{color:#000;background:var(--t-yellow);text-shadow:none}
+.keys{position:fixed;right:clamp(12px,3vw,32px);bottom:56px;z-index:20;background:#000;color:var(--t-green);font:500 14px/1.7 var(--mono);
+  border:1px solid var(--t-blue);padding:14px 18px;min-width:30ch;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.keys[hidden]{display:none}
+.keys h2{font:700 14px/1.4 var(--mono);color:var(--t-white);margin:0 0 .5em}
+.keys dl{display:grid;grid-template-columns:max-content 1fr;column-gap:2ch;margin:0}
+.keys dt{color:var(--t-yellow)}.keys dd{margin:0;color:var(--t-turq)}
+.keys p{margin:.6em 0 0;color:var(--t-blue);font-size:12px}
+.keys button{all:unset;cursor:pointer;color:var(--t-blue);position:absolute;top:8px;right:12px}
+.keys button:focus-visible{outline:2px solid var(--t-yellow)}
 </style>
 </head>
 <body>
@@ -216,9 +244,10 @@ h2{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--sans);letter-spacing:-.01em;ma
 
     <div class="boot" aria-hidden="true" id="boot"></div>
 
-    <div class="reveal">
+    <div class="reveal hero">
       <h1 class="name" aria-label="Gautham B."><span aria-hidden="true" data-text="Gautham">Gautham</span><span aria-hidden="true" data-text="B.">B.</span></h1>
 
+      <div class="panel">
       <dl class="fields">
         <dt>Role . . . . . :</dt><dd>Associate Systems Engineer, Tata Consultancy Services</dd>
         <dt>Building . . . :</dt><dd>Agentic AI for the mainframe software lifecycle</dd>
@@ -233,25 +262,44 @@ h2{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--sans);letter-spacing:-.01em;ma
       </form>
       <div class="msg" id="msg" role="status" aria-live="polite">Type a command and press Enter, or pick one below.</div>
       <div class="opts">Commands: <button data-cmd="WORK">WORK</button>&nbsp; <button data-cmd="PROJECTS">PROJECTS</button>&nbsp; <button data-cmd="SKILLS">SKILLS</button>&nbsp; <button data-cmd="CONTACT">CONTACT</button>&nbsp; <button data-cmd="SUBMIT">SUBMIT</button>&nbsp; <button data-cmd="HELP">HELP</button></div>
+      </div>
     </div>
 
-    <nav class="pf reveal" aria-label="Sections">
-      <a href="#work"><b>PF3</b>=<span>Work</span></a>
-      <a href="#projects"><b>PF5</b>=<span>Projects</span></a>
-      <a href="#skills"><b>PF7</b>=<span>Skills</span></a>
-      <a href="#contact"><b>PF9</b>=<span>Contact</span></a>
-      <a href="https://github.com/Gautham0901"><b>PF12</b>=<span>GitHub</span></a>
+    <nav class="pf reveal" aria-label="PF keys">
+      <a data-pf="1"><b>PF1</b>=<span>Help</span></a>
+      <a data-pf="2" href="#work"><b>PF2</b>=<span>Work</span></a>
+      <a data-pf="4" href="#projects"><b>PF4</b>=<span>Projects</span></a>
+      <a data-pf="8" href="#work"><b>PF8</b>=<span>Down</span></a>
+      <a data-pf="9" href="#contact"><b>PF9</b>=<span>Contact</span></a>
+      <a href="https://github.com/Gautham0901"><b>GitHub</b></a>
     </nav>
   </div>
 </header>
 
-<nav class="pfbar" id="pfbar" aria-label="Quick navigation">
-  <a href="#top"><b>PF1</b>=Top</a>
-  <a href="#work"><b>PF3</b>=Work</a>
-  <a href="#projects"><b>PF5</b>=Projects</a>
-  <a href="#skills"><b>PF7</b>=Skills</a>
-  <a href="#contact"><b>PF9</b>=Contact</a>
+<nav class="pfbar" id="pfbar" aria-label="PF keys">
+  <a data-pf="1"><b>PF1</b>=Help</a>
+  <a data-pf="2" href="#work"><b>PF2</b>=Work</a>
+  <a data-pf="3" href="#top"><b>PF3</b>=Exit</a>
+  <a data-pf="4" href="#projects"><b>PF4</b>=Projects</a>
+  <a data-pf="7"><b>PF7</b>=Up</a>
+  <a data-pf="8"><b>PF8</b>=Down</a>
+  <a data-pf="9" href="#contact"><b>PF9</b>=Contact</a>
 </nav>
+
+<aside class="keys" id="keys" hidden aria-labelledby="keys-h">
+  <button type="button" id="keys-x" aria-label="Close key help">F3</button>
+  <h2 id="keys-h">PF KEY HELP</h2>
+  <dl>
+    <dt>PF1</dt><dd>This help</dd>
+    <dt>PF2</dt><dd>Work so far</dd>
+    <dt>PF3</dt><dd>Exit to the terminal</dd>
+    <dt>PF4</dt><dd>Projects printout</dd>
+    <dt>PF7</dt><dd>Previous section</dd>
+    <dt>PF8</dt><dd>Next section</dd>
+    <dt>PF9</dt><dd>Contact</dd>
+  </dl>
+  <p>Press the F keys on your keyboard, or tap them.</p>
+</aside>
 
 <main>
   <section class="paper" aria-labelledby="about-h">
@@ -307,58 +355,58 @@ h2{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.15 var(--sans);letter-spacing:-.01em;ma
 
       <article class="step">
         <div class="jcl" aria-hidden="true"><span>//LEAVEMGT EXEC PGM=COBOL,REGION=0M</span><span>JAN 2026</span></div>
-        <h3>Employee leave management system</h3>
-        <p>A mainframe application with online CICS screens for employees and HR, routed by role, plus batch programs that create logins, report on leave and process payslips.</p>
-        <p class="stack">COBOL, CICS, DB2, VSAM, JCL</p>
-        <p class="rc">RC=0000 &nbsp;Built during the TCS mainframe programme</p>
+        <div class="body"><h3>Employee leave management system</h3>
+        <p>A mainframe application with online CICS screens for employees and HR, routed by role, plus batch programs that create logins, report on leave and process payslips.</p></div>
+        <div class="meta"><p class="stack">COBOL, CICS, DB2, VSAM, JCL</p>
+        <p class="rc">RC=0000 &nbsp;Built during the TCS mainframe programme</p></div>
       </article>
 
       <article class="step">
         <div class="jcl" aria-hidden="true"><span>//PEDDET   EXEC PGM=YOLOV10</span><span>APR 2025</span></div>
-        <h3>Pedestrian detection and tracking</h3>
-        <p>Real-time detection and tracking for traffic safety analysis, with explainable-AI views of why the model fired. Comes with a desktop app, a web UI, a Streamlit dashboard, heatmaps, zone monitoring and dwell-time analytics.</p>
-        <p class="stack">Python, YOLOv8/v10, DeepSORT, OpenCV, XAI, CrowdHuman</p>
-        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Pedestrian-Detection-System">View the code</a></p>
+        <div class="body"><h3>Pedestrian detection and tracking</h3>
+        <p>Real-time detection and tracking for traffic safety analysis, with explainable-AI views of why the model fired. Comes with a desktop app, a web UI, a Streamlit dashboard, heatmaps, zone monitoring and dwell-time analytics.</p></div>
+        <div class="meta"><p class="stack">Python, YOLOv8/v10, DeepSORT, OpenCV, XAI, CrowdHuman</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Pedestrian-Detection-System">View the code</a></p></div>
       </article>
 
       <article class="step">
         <div class="jcl" aria-hidden="true"><span>//RECAMPUS EXEC PGM=FLASK</span><span>FEB 2025</span></div>
-        <h3>RECampus</h3>
-        <p>A full-stack campus platform that puts real-time chat, event scheduling, peer mentorship and AI-driven content recommendations in one place.</p>
-        <p class="stack">Flask, SQLite, JavaScript, HTML/CSS</p>
-        <p class="rc">RC=0000 &nbsp;1st place, HappyFox Hackathon 2025 <a href="https://github.com/Gautham0901/RECampus">View the code</a></p>
+        <div class="body"><h3>RECampus</h3>
+        <p>A full-stack campus platform that puts real-time chat, event scheduling, peer mentorship and AI-driven content recommendations in one place.</p></div>
+        <div class="meta"><p class="stack">Flask, SQLite, JavaScript, HTML/CSS</p>
+        <p class="rc">RC=0000 &nbsp;1st place, HappyFox Hackathon 2025 <a href="https://github.com/Gautham0901/RECampus">View the code</a></p></div>
       </article>
 
       <article class="step">
         <div class="jcl" aria-hidden="true"><span>//CREDRISK EXEC PGM=RANDFRST</span><span>ML</span></div>
-        <h3>Credit risk prediction</h3>
-        <p>A Streamlit app that scores a customer as good or bad credit risk with a random forest, and shows the data analysis and feature importance behind the call.</p>
-        <p class="stack">Python, scikit-learn, Streamlit</p>
-        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Credit-Risk-Prediction">View the code</a></p>
+        <div class="body"><h3>Credit risk prediction</h3>
+        <p>A Streamlit app that scores a customer as good or bad credit risk with a random forest, and shows the data analysis and feature importance behind the call.</p></div>
+        <div class="meta"><p class="stack">Python, scikit-learn, Streamlit</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Credit-Risk-Prediction">View the code</a></p></div>
       </article>
 
       <article class="step">
         <div class="jcl" aria-hidden="true"><span>//GMAILRUL EXEC PGM=PYTHON</span><span>AUTOMATION</span></div>
-        <h3>Rule-based Gmail processor</h3>
-        <p>Fetches mail through the Gmail API, stores it in SQLite, and applies your own rules (sender, subject, body, date; all or any) to label messages and mark them read or unread.</p>
-        <p class="stack">Python, Gmail API, OAuth2, SQLite</p>
-        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Gmail-processor">View the code</a></p>
+        <div class="body"><h3>Rule-based Gmail processor</h3>
+        <p>Fetches mail through the Gmail API, stores it in SQLite, and applies your own rules (sender, subject, body, date; all or any) to label messages and mark them read or unread.</p></div>
+        <div class="meta"><p class="stack">Python, Gmail API, OAuth2, SQLite</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Gmail-processor">View the code</a></p></div>
       </article>
 
       <article class="step">
         <div class="jcl" aria-hidden="true"><span>//LIVENESS EXEC PGM=PYTORCH</span><span>MAY 2024</span></div>
-        <h3>Face spoofing detection</h3>
-        <p>Tells a real face from a photo or screen held up to the camera, in real time. Includes the data collection and training pipeline.</p>
-        <p class="stack">Python, PyTorch, Computer vision</p>
-        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Spoofing_detection">View the code</a></p>
+        <div class="body"><h3>Face spoofing detection</h3>
+        <p>Tells a real face from a photo or screen held up to the camera, in real time. Includes the data collection and training pipeline.</p></div>
+        <div class="meta"><p class="stack">Python, PyTorch, Computer vision</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Spoofing_detection">View the code</a></p></div>
       </article>
 
       <article class="step">
         <div class="jcl" aria-hidden="true"><span>//RAGAID   EXEC PGM=LSTM</span><span>ML</span></div>
-        <h3>Carnatic ragam identification</h3>
-        <p>An LSTM that predicts the ragam of a musical phrase, so beginners in Indian classical music can learn to recognise them.</p>
-        <p class="stack">Python, Keras, LSTM</p>
-        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Song-Recommendation-Project">View the code</a></p>
+        <div class="body"><h3>Carnatic ragam identification</h3>
+        <p>An LSTM that predicts the ragam of a musical phrase, so beginners in Indian classical music can learn to recognise them.</p></div>
+        <div class="meta"><p class="stack">Python, Keras, LSTM</p>
+        <p class="rc">RC=0000 <a href="https://github.com/Gautham0901/Song-Recommendation-Project">View the code</a></p></div>
       </article>
 
 <pre class="endjob" aria-hidden="true">IEF404I GAUTHAMB - ENDED
@@ -514,7 +562,7 @@ $HASP395 GAUTHAMB ENDED - RC=0000</pre>
     DATE:     () => say(new Date().toDateString().toUpperCase()),
     CLEAR:    () => { boot.innerHTML = ''; say(''); },
     COFFEE:   () => say('IKJ56500I COMMAND COFFEE NOT FOUND. TRY FILTER KAAPI.', true),
-    HELP:     () => say('Try WORK, PROJECTS, SKILLS, CONTACT, SUBMIT, WHOAMI, GITHUB, CLEAR.'),
+    HELP:     () => { say('Try WORK, PROJECTS, SKILLS, CONTACT, SUBMIT, WHOAMI, GITHUB, CLEAR. PF1 lists the keys.'); },
     LOGOFF:   () => { say('LOGOFF requested.'); go('contact'); }
   };
   const alias = {W:'WORK',P:'PROJECTS',S:'SKILLS',C:'CONTACT',H:'HELP','?':'HELP',JOBS:'PROJECTS',EXP:'WORK',EXPERIENCE:'WORK',ABOUT:'WHOAMI',MAIL:'CONTACT',EMAIL:'CONTACT',SUB:'SUBMIT',TEA:'COFFEE',CLS:'CLEAR'};
@@ -527,6 +575,39 @@ $HASP395 GAUTHAMB ENDED - RC=0000</pre>
   }
   form.addEventListener('submit', e => { e.preventDefault(); run(input.value); input.value = ''; });
   document.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => run(b.dataset.cmd)));
+
+
+  /* PF keys: real function keys + taps */
+  const keys = $('keys'), order = ['top','work','projects','skills','contact'];
+  const toggleKeys = force => { keys.hidden = force === undefined ? !keys.hidden : !force; };
+  $('keys-x').addEventListener('click', () => toggleKeys(false));
+  const current = () => {
+    let idx = 0; const y = innerHeight * 0.35;
+    order.forEach((id, i) => { if ($(id).getBoundingClientRect().top <= y) idx = i; });
+    return idx;
+  };
+  const pf = {
+    1: () => toggleKeys(),
+    2: () => go('work'),
+    3: () => { toggleKeys(false); go('top'); },
+    4: () => go('projects'),
+    7: () => go(order[Math.max(0, current() - 1)]),
+    8: () => go(order[Math.min(order.length - 1, current() + 1)]),
+    9: () => go('contact')
+  };
+  const flash = n => document.querySelectorAll('[data-pf="'+n+'"]').forEach(a => { a.classList.add('hit'); setTimeout(() => a.classList.remove('hit'), 220); });
+  function press(n){ if (pf[n]) { flash(n); pf[n](); } }
+  document.querySelectorAll('[data-pf]').forEach(a => {
+    a.setAttribute('role','button'); if (!a.hasAttribute('href')) a.setAttribute('tabindex','0');
+    a.addEventListener('click', e => { e.preventDefault(); press(+a.dataset.pf); });
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(+a.dataset.pf); } });
+  });
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const m = /^F(\d)$/.exec(e.key); if (!m) { if (e.key === 'Escape' && !keys.hidden) toggleKeys(false); return; }
+    const n = +m[1]; if (!pf[n]) return;   // F5, F6, F10-F12 stay with the browser
+    e.preventDefault(); press(n);
+  });
 
   /* Sticky PF bar after the terminal scrolls away */
   const bar = $('pfbar');
