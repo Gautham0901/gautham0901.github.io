@@ -3,504 +3,603 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gautham B · Agent mission control</title>
-<meta name="description" content="Gautham B, Associate Systems Engineer at TCS, building agentic AI for the mainframe SDLC. Explore his work as a live multi-agent pipeline.">
-<meta property="og:title" content="Gautham B · Agent mission control">
-<meta property="og:description" content="Agentic AI for the mainframe. Run the pipeline to meet Gautham.">
-<script>document.documentElement.classList.add('js')</script>
+<title>Gautham B</title>
+<meta name="description" content="Gautham B builds with AI: agents for the mainframe at Tata Consultancy Services, AI-assisted web apps on the side, and always learning something new.">
+<meta property="og:title" content="Gautham B">
+<meta property="og:description" content="Agents for the mainframe, AI-assisted web apps, and whatever I am learning this month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --floor:#E9ECEF;      /* control-room floor: cool grey */
-  --grid:#CDD3DA;
-  --panel:#FFFFFF;
-  --ink:#14202C;        /* navy ink */
-  --ink-2:#55636F;
-  --line:#BFC7CF;
-  --signal:#FF6A13;     /* active agent, live message */
-  --signal-ink:#B84300; /* orange dark enough for text */
-  --done:#0E7C86;       /* finished run */
-  --wait:#E4A400;
-  --sans:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
-  --top:58px;
+  --bg:#F6F6F3;
+  --ink:#1C1F23;
+  --ink-2:#5D636B;
+  --rule:#D8DAD4;
+  --orange:#EE5A12;
+  --orange-ink:#B03F06;
+  --marker:rgba(255,140,50,.30);
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--floor);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--signal-ink);text-underline-offset:3px}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{color:var(--orange-ink)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:2px}
+::selection{background:var(--marker)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ── top bar ── */
-.bar{height:var(--top);display:flex;align-items:center;gap:20px;padding:0 clamp(14px,2.4vw,28px);background:var(--ink);color:#E9EEF2;position:sticky;top:0;z-index:30}
-.brand{font:600 17px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap}
-.brand span{color:var(--signal)}
-.stats{display:flex;gap:18px;font:400 11.5px/1 var(--mono);color:#9AA8B4;margin-left:auto;white-space:nowrap}
-.stats b{color:#fff;font-weight:500}
-.run{appearance:none;border:0;background:var(--signal);color:#1A0B00;font:600 15px/1 var(--sans);padding:11px 16px 11px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.run:hover{background:#FF7F33}
-.run svg{width:12px;height:12px}
-.run[aria-pressed="true"]{background:#fff}
-@media (max-width:720px){.stats{display:none}.brand{font-size:15px}.run{margin-left:auto}}
+/* top */
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-top:28px;padding-bottom:10px}
+.top .me{font-weight:600;text-decoration:none;font-size:18px}
+.top nav{display:flex;gap:22px;font-size:16px}
+.top nav a{text-decoration:none;color:var(--ink-2)}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:640px){.top nav{gap:14px;font-size:15px}.top nav a:nth-child(3){display:none}}
 
-/* ── console layout ── */
-.console{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(380px,1fr);height:calc(100vh - var(--top));height:calc(100svh - var(--top))}
-@media (max-width:960px){.console{grid-template-columns:1fr;height:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(40px,8vw,96px);padding-bottom:clamp(48px,8vw,104px)}
+@media (max-width:920px){.hero{grid-template-columns:1fr}}
+h1{font:600 clamp(2.9rem,6.4vw,5.2rem)/1.02 var(--serif);letter-spacing:-.025em;margin:0 0 .45em;position:relative;display:inline-block}
+h1 svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.34em;overflow:visible}
+h1 path{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round}
+.intro{font-size:clamp(1.15rem,1.6vw,1.3rem);line-height:1.62;max-width:34em;margin:0 0 1em}
+mark{background:linear-gradient(100deg,transparent 0 1%,var(--marker) 2% 97%,transparent 99%);color:inherit;padding:0 .12em;border-radius:3px 6px 4px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.status{display:flex;gap:10px;align-items:baseline;color:var(--ink-2);font-size:16px;margin:1.4em 0 0}
+.status i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);flex:none;transform:translateY(-1px)}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:1.3em;font-size:17px}
 
-/* ── stage: the agent graph ── */
-.stage{position:relative;overflow:hidden;
-  background:radial-gradient(circle,var(--grid) 1.1px,transparent 1.3px) 0 0/24px 24px,var(--floor)}
-.graph{position:absolute;inset:0}
-@media (max-width:960px){.stage{display:flex;flex-direction:column}.intro{order:-1}.graph{position:relative;inset:auto;height:min(460px,110vw)}}
-.intro{position:absolute;left:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,32px);max-width:30ch;z-index:2;pointer-events:none}
-.intro h1{font:700 clamp(2rem,4.2vw,3.6rem)/.98 var(--sans);letter-spacing:-.035em;margin:0 0 .3em}
-.intro p{margin:0;color:var(--ink-2);font-size:15px}
-@media (max-width:960px){.intro{position:static;padding:22px 18px 0;max-width:none}.intro h1{font-size:2.2rem}}
-.wires{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.wires line{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 5}
-.wires line.hot{stroke:var(--signal);stroke-dasharray:none;stroke-width:2}
-.wires line.used{stroke:var(--done);stroke-dasharray:none;opacity:.55}
-.wires circle{fill:var(--signal)}
+/* the sketch */
+figure{margin:0}
+.sketch{border:1px solid var(--rule);border-radius:6px;padding:clamp(14px,2.2vw,26px) clamp(12px,2vw,24px) 16px;box-shadow:0 1px 0 var(--rule),0 18px 40px -28px rgba(28,31,35,.35);transform:rotate(-.6deg)}
+@media (max-width:920px){.sketch{transform:none}}
+.sketch pre{margin:0;font:500 13px/1.22 var(--mono);color:var(--ink);overflow:hidden;white-space:pre;cursor:default;user-select:none}
+.sketch pre .hot{color:var(--orange);font-weight:600}
+.sketch pre .lit{color:var(--orange)}
+.sketch pre .dim{color:#A6ABB1}
+.sketch figcaption{font:italic 400 15px/1.55 var(--serif);color:var(--ink-2);margin-top:12px;min-height:3.1em}
+.sketch figcaption b{font-style:normal;font-weight:600;color:var(--ink)}
 
-.node{position:absolute;z-index:1;transform:translate(-50%,-50%);touch-action:none;user-select:none;
-  appearance:none;border:1.5px solid var(--ink);background:var(--panel);border-radius:14px;padding:10px 14px 11px 12px;cursor:grab;
-  display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;min-width:150px;
-  box-shadow:0 2px 0 var(--ink);transition:box-shadow .15s,transform .15s}
-.node:hover{box-shadow:0 4px 0 var(--ink);transform:translate(-50%,calc(-50% - 2px))}
-.node.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(20,32,44,.22);transition:none}
-.node .dot{grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;position:relative;background:var(--floor)}
-.node .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
-.node b{font:600 15px/1.15 var(--sans)}
-.node small{font:400 10.5px/1.3 var(--mono);color:var(--ink-2)}
-.node.thinking{border-color:var(--signal);box-shadow:0 2px 0 var(--signal)}
-.node.thinking .dot{border-color:var(--signal)}
-.node.thinking .dot::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed var(--signal);animation:spin 1.6s linear infinite}
-.node.thinking .dot::after{background:var(--signal)}
-.node.done .dot{background:var(--done);border-color:var(--done)}
-.node.done .dot::after{width:9px;height:5px;border-radius:0;background:none;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
-.node.current{outline:3px solid rgba(255,106,19,.28);outline-offset:4px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (max-width:600px){.node{min-width:0;padding:8px 10px;grid-template-columns:auto;column-gap:0;justify-items:center;text-align:center;row-gap:4px}
-  .node small{display:none}.node .dot{grid-row:auto;width:22px;height:22px}.node b{font-size:13px}}
+/* sections */
+section.block{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--rule)}
+@media (max-width:820px){section.block{grid-template-columns:1fr;gap:8px}}
+section.block > h2{font:600 1.5rem/1.25 var(--serif);margin:0;letter-spacing:-.01em}
+@media (min-width:821px){section.block > h2{position:sticky;top:24px;align-self:start}}
+.body{max-width:720px}
+.body > p{margin:0 0 1em}
+.note{font-size:15px;color:var(--ink-2);font-style:italic}
 
-.js .node{opacity:0}
-.js .booted .node{opacity:1;transition:opacity .35s, box-shadow .15s, transform .15s}
+/* now */
+.now{list-style:none;margin:0;padding:0}
+.now li{padding-left:1.4em;position:relative;margin-bottom:.7em}
+.now li::before{content:"";position:absolute;left:0;top:.72em;width:.6em;height:2px;background:var(--orange)}
 
-/* ── trace panel ── */
-.trace{background:var(--panel);border-left:1.5px solid var(--ink);display:flex;flex-direction:column;min-height:0}
-@media (max-width:960px){.trace{border-left:0;border-top:1.5px solid var(--ink)}}
-.trace-head{padding:16px 22px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
-.trace-head .who{font:600 18px/1.2 var(--sans)}
-.state{margin-left:auto;font:500 11px/1 var(--mono);padding:6px 9px;border-radius:999px;background:var(--floor);color:var(--ink-2);white-space:nowrap}
-.state.thinking{background:#FFE6D6;color:var(--signal-ink)}
-.state.done{background:#D5ECEE;color:var(--done)}
-.log{list-style:none;margin:0;padding:12px 22px;font:400 11.5px/1.75 var(--mono);color:var(--ink-2);background:#F6F7F8;border-bottom:1px solid var(--line);min-height:7.5em;max-height:12em;overflow:auto}
-.log li{white-space:pre-wrap;word-break:break-word}
-.log .k{color:var(--signal-ink)}
-.log .ok{color:var(--done)}
-.out{padding:22px 22px 28px;overflow:auto;flex:1;min-height:0}
-@media (max-width:960px){.out{overflow:visible}}
+/* jobs */
+.job{margin-bottom:2.2em}
+.job:last-child{margin-bottom:0}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.job h3{font:600 1.2rem/1.35 var(--serif);margin:0}
+.job .when{font-size:15px;color:var(--ink-2)}
+.job .where{color:var(--ink-2);margin:.1em 0 .6em;font-size:16px}
+.job ul{margin:0;padding-left:1.15em}
+.job li{margin-bottom:.4em}
+.job li::marker{color:var(--orange)}
+.sub{margin-top:1.1em;padding-left:16px;border-left:2px solid var(--rule)}
+.sub h4{font:600 1.02rem/1.4 var(--serif);margin:0}
+.sub .when{display:block;font-size:14px;margin-bottom:.35em}
 
-/* ask box */
-.ask{border-top:1px solid var(--line);padding:12px 22px 16px;background:var(--panel)}
-.ask form{display:flex;gap:8px}
-.ask input{flex:1;min-width:0;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;font:400 15px var(--sans);background:#fff;color:var(--ink)}
-.ask input:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 3px rgba(255,106,19,.22)}
-.ask button[type=submit]{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:0 14px;font-weight:600;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.chips button{appearance:none;border:1px solid var(--line);background:var(--floor);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
-.chips button:hover{border-color:var(--ink)}
+/* projects */
+.projects{border-top:1px solid var(--ink)}
+.proj{border-bottom:1px solid var(--rule)}
+.proj summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 0;align-items:baseline}
+.proj summary::-webkit-details-marker{display:none}
+.proj summary h3{font:600 1.22rem/1.35 var(--serif);margin:0;display:flex;gap:.5em;align-items:baseline}
+.proj summary h3::before{content:"+";font:500 1rem var(--mono);color:var(--orange-ink);width:1ch;transition:transform .2s}
+.proj[open] summary h3::before{content:"–"}
+.proj summary .yr{font-size:15px;color:var(--ink-2)}
+.proj summary .one{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:16.5px;padding-left:calc(1ch + .5em)}
+.proj summary:hover h3{color:var(--orange-ink)}
+.proj .more{padding:0 0 22px calc(1ch + .5em);overflow:hidden}
+.proj[open] .more{animation:open .28s ease-out}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.psi{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:8px 16px;margin:0}
+.psi dt{font-style:italic;color:var(--ink-2);font-size:16px}
+.psi dd{margin:0}
+@media (max-width:520px){.psi{grid-template-columns:1fr;gap:0}.psi dd{margin-bottom:.6em}}
+.stack{margin-top:.9em;font-size:15px;color:var(--ink-2)}
+.stack a{margin-left:.6em}
+.prize{color:var(--orange-ink);font-weight:600}
 
-/* ── outputs (agent results) ── */
-.result h2{font:700 clamp(1.5rem,2.2vw,1.9rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .5em}
-.result p{margin:0 0 .9em;max-width:60ch}
-.result .lead{font-size:18px;line-height:1.55}
-.js .result{display:none}
-.js .result.show{display:block;animation:land .35s ease-out}
-@keyframes land{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.next{appearance:none;margin-top:14px;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 14px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.next:hover{background:var(--ink);color:#fff}
-.next i{font-style:normal;font:500 11px var(--mono);color:var(--signal-ink)}
-.next:hover i{color:#FFB48A}
-.no-js-hint{display:none}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 36px;margin:0}
+.skills dt{font-weight:600;margin-bottom:.25em}
+.skills dd{margin:0;color:var(--ink-2);font-size:16.5px;line-height:1.6}
 
-.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:1em 0 0;font-size:15px}
-.facts dt{font:500 11.5px/1.9 var(--mono);color:var(--ink-2)}
-.facts dd{margin:0}
-
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:7.5rem 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-.tl time{font:500 11.5px/1.9 var(--mono);color:var(--ink-2)}
-.tl h3{font:600 16px/1.3 var(--sans);margin:0 0 3px}
-.tl p{margin:0;font-size:15px;color:var(--ink-2)}
-.tl li.now time{color:var(--signal-ink)}
-@media (max-width:480px){.tl li{grid-template-columns:1fr;gap:2px}}
-
-.projects{display:grid;gap:12px}
-.proj{border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px 15px;background:#fff}
-.proj header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.proj h3{font:600 17px/1.3 var(--sans);margin:0}
-.proj time{font:500 11px/1 var(--mono);color:var(--ink-2)}
-.proj p{margin:.4em 0 .5em;font-size:15px}
-.proj .tags{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
-.proj .tags li{font:500 10.5px/1 var(--mono);padding:5px 7px;border-radius:6px;background:var(--floor);color:var(--ink-2)}
-.proj .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;gap:10px;flex-wrap:wrap}
-.proj .award{font-weight:600;color:var(--signal-ink)}
-
-.skills{display:grid;gap:16px}
-.skills section h3{font:600 15px/1.3 var(--sans);margin:0 0 8px}
-.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.skills li{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:14px}
-
-.plain{margin:0;padding-left:1.1em}
+.plain{margin:0;padding-left:1.15em}
 .plain li{margin-bottom:.5em}
+.plain li::marker{color:var(--orange)}
 
-.contact a.big{display:block;font:600 clamp(1.15rem,2vw,1.45rem)/1.3 var(--sans);color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding:12px 0}
-.contact a.big:last-of-type{border-bottom:1px solid var(--line)}
-.contact a.big span{display:block;font:500 11px/1.6 var(--mono);color:var(--ink-2)}
-.contact a.big:hover{color:var(--signal-ink)}
+/* contact */
+.say{font:600 clamp(1.7rem,3.6vw,2.6rem)/1.2 var(--serif);letter-spacing:-.015em;margin:0 0 .6em}
+.mail{font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:500;word-break:break-word}
+.elsewhere{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:1.2em}
 
-.foot-note{font:400 11px/1.6 var(--mono);color:var(--ink-2);margin-top:24px}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
-@media (prefers-reduced-motion:reduce){
-  .node.thinking .dot::before{animation:none}
-  .js .result.show{animation:none}
-  .js .node{opacity:1}
+/* load moment */
+.js h1 path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js .drawn h1 path{transition:stroke-dashoffset .9s cubic-bezier(.6,.1,.3,1) .35s;stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.js h1 path{stroke-dasharray:none;stroke-dashoffset:0}.proj[open] .more{animation:none}}
+
+/* tabs on the sketch */
+.tabs{display:flex;gap:4px;margin:-4px 0 14px;flex-wrap:wrap}
+.tabs button{appearance:none;border:0;background:none;font:500 15px/1 var(--serif);color:var(--ink-2);padding:7px 10px 8px;border-radius:999px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--marker);color:var(--ink)}
+.sketch pre{min-height:23.2em}
+.sketch pre .cur{background:var(--orange);color:var(--card)}
+
+/* theme toggle */
+.theme{appearance:none;border:1px solid var(--rule);background:none;color:var(--ink-2);font:inherit;font-size:14px;padding:2px 10px;border-radius:999px;cursor:pointer}
+.theme:hover{color:var(--ink);border-color:var(--ink-2)}
+
+/* dark mode: same identity, lights off */
+:root{--card:#fff}
+:root[data-theme="dark"]{
+  --bg:#16181B;--card:#1F2226;--ink:#ECEAE5;--ink-2:#A0A6AD;--rule:#30353B;
+  --orange:#FF7A33;--orange-ink:#FF9C61;--marker:rgba(255,122,51,.26)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181B;--card:#1F2226;--ink:#ECEAE5;--ink-2:#A0A6AD;--rule:#30353B;
+    --orange:#FF7A33;--orange-ink:#FF9C61;--marker:rgba(255,122,51,.26)}
 }
+.sketch{background:var(--card)}
+.sketch pre .dim{color:var(--ink-2);opacity:.55}
+.projects{border-top-color:var(--ink)}
 </style>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
-<header class="bar">
-  <div class="brand">gautham<span>.</span>run</div>
-  <div class="stats" aria-live="off">
-    <span>agents <b>6</b></span>
-    <span>completed <b id="s-done">0</b>/6</span>
-    <span>handoffs <b id="s-hand">0</b></span>
-    <span>elapsed <b id="s-time">0.0s</b></span>
-  </div>
-  <button class="run" id="run" type="button" aria-pressed="false">
-    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>
-    <span>Run pipeline</span>
-  </button>
-</header>
+<div class="wrap">
+  <header class="top">
+    <a class="me" href="#">Gautham B</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">Dark</button>
+    </nav>
+  </header>
 
-<main class="console">
-  <section class="stage" id="stage" aria-label="Agent graph. Each agent opens part of Gautham's story.">
-    <div class="graph" id="graph">
-    <svg class="wires" id="wires" aria-hidden="true"></svg>
-
-    <button class="node" data-agent="profile"   style="left:16%;top:20%"><span class="dot"></span><b>Profile</b><small>who is he</small></button>
-    <button class="node" data-agent="planner"   style="left:46%;top:13%"><span class="dot"></span><b>Planner</b><small>career so far</small></button>
-    <button class="node" data-agent="toolsmith" style="left:80%;top:24%"><span class="dot"></span><b>Toolsmith</b><small>skills and stack</small></button>
-    <button class="node" data-agent="builder"   style="left:52%;top:46%"><span class="dot"></span><b>Builder</b><small>projects shipped</small></button>
-    <button class="node" data-agent="evaluator" style="left:80%;top:66%"><span class="dot"></span><b>Evaluator</b><small>wins and certs</small></button>
-    <button class="node" data-agent="courier"   style="left:56%;top:80%"><span class="dot"></span><b>Courier</b><small>get in touch</small></button>
-    </div>
-
-    <div class="intro">
-      <h1>Gautham B builds agents for the mainframe.</h1>
-      <p>Click any agent to run it, drag them around, or press Run pipeline to watch them hand off to each other.</p>
-    </div>
-  </section>
-
-  <section class="trace" aria-label="Agent output">
-    <div class="trace-head">
-      <div class="who" id="who">Orchestrator</div>
-      <span class="state" id="state">idle</span>
-    </div>
-    <ol class="log" id="log" aria-live="polite" aria-label="Agent log">
-      <li>orchestrator online. 6 agents registered.</li>
-    </ol>
-
-    <div class="out" id="out">
-
-      <article class="result show" data-for="orchestrator">
-        <h2>Welcome to mission control</h2>
-        <p class="lead">This portfolio is a small multi-agent system, because that's what I build at work. Each agent knows one part of my story.</p>
-        <p>Start with Profile, ask a question below, or run the whole pipeline.</p>
-        <button class="next" data-go="profile" type="button">Run Profile <i>→ handoff</i></button>
-      </article>
-
-      <article class="result" data-for="profile">
-        <h2>Hello, I'm Gautham</h2>
-        <p class="lead">I work where the oldest software in the bank meets the newest. I'm an Associate Systems Engineer at Tata Consultancy Services, on the Mainframe Modernization Strategic Initiative.</p>
-        <p>There I build LangGraph and LangChain agents that help engineers through the mainframe software lifecycle, and test green screens automatically with py3270. Before that I studied AI and machine learning, and I still build computer vision projects for fun. Off the keyboard, I'm usually behind a camera.</p>
-        <dl class="facts">
-          <dt>role</dt><dd>Associate Systems Engineer, TCS</dd>
-          <dt>focus</dt><dd>Agentic AI for the mainframe SDLC</dd>
-          <dt>stack</dt><dd>COBOL, CICS, DB2 and Python, LangGraph</dd>
-          <dt>degree</dt><dd>B.Tech, AI &amp; ML, Rajalakshmi Engineering College, 2025</dd>
-        </dl>
-        <button class="next" data-go="planner" type="button">Hand off to Planner <i>→ career</i></button>
-      </article>
-
-      <article class="result" data-for="planner">
-        <h2>Career so far</h2>
-        <ol class="tl">
-          <li class="now"><time>Feb 2026 to now</time><div><h3>Mainframe Modernization Strategic Initiative, TCS</h3><p>Agentic frameworks with LangGraph and LangChain across the mainframe SDLC, and py3270-based automated screen testing. Also contributing to a retail banking mainframe application.</p></div></li>
-          <li><time>Dec 2025 to Jan 2026</time><div><h3>Joined TCS for the mainframe learning programme</h3><p>COBOL batch and online, CICS, DB2, VSAM and JCL. Built an employee leave management system end to end.</p></div></li>
-          <li><time>Feb 2025</time><div><h3>1st place, HappyFox Hackathon</h3><p>Built RECampus. The win led to an interview and an offer.</p></div></li>
-          <li><time>2021 to 2025</time><div><h3>B.Tech in AI &amp; Machine Learning</h3><p>Rajalakshmi Engineering College, Chennai. CGPA 8.12. Technical head for IEEE events.</p></div></li>
-        </ol>
-        <button class="next" data-go="toolsmith" type="button">Hand off to Toolsmith <i>→ skills</i></button>
-      </article>
-
-      <article class="result" data-for="toolsmith">
-        <h2>What I work with</h2>
-        <div class="skills">
-          <section><h3>Mainframe</h3><ul><li>COBOL batch &amp; online</li><li>CICS</li><li>DB2</li><li>VSAM</li><li>JCL</li><li>py3270</li></ul></section>
-          <section><h3>AI and agents</h3><ul><li>Python</li><li>LangGraph</li><li>LangChain</li><li>PyTorch</li><li>Keras</li><li>scikit-learn</li><li>YOLO</li><li>OpenCV</li></ul></section>
-          <section><h3>Apps and data</h3><ul><li>Flask</li><li>Streamlit</li><li>JavaScript</li><li>HTML/CSS</li><li>Java</li><li>SQL</li><li>SQLite</li><li>Power BI</li></ul></section>
+  <main>
+    <div class="hero" id="hero">
+      <div>
+        <h1>Hi, I'm Gautham.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="ul" d="M3 13 C 60 6, 120 16, 180 9 S 270 7, 297 11"/></svg></h1>
+        <p class="intro">I build things with AI. At Tata Consultancy Services that means <mark>agents for the mainframe</mark>. Beyond that, I build <mark>business solutions with AI agents</mark> in GitHub Copilot and Claude, web apps with AI as a pair programmer, and automations in n8n.</p>
+        <p class="intro">I'm curious by default, so there's always something new on the go. Right now it's SAS programming and learning how businesses actually work.</p>
+        <p class="status"><i aria-hidden="true"></i><span>Associate Systems Engineer at TCS, on the Mainframe Modernization Strategic Initiative</span></p>
+        <div class="links">
+          <a href="mailto:gauthamkrishna0901@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/gauthambgk">LinkedIn</a>
+          <a href="https://github.com/Gautham0901">GitHub</a>
         </div>
-        <button class="next" data-go="builder" type="button">Hand off to Builder <i>→ projects</i></button>
-      </article>
-
-      <article class="result" data-for="builder">
-        <h2>Projects shipped</h2>
-        <div class="projects">
-          <article class="proj"><header><h3>Employee leave management system</h3><time>Jan 2026</time></header>
-            <p>A mainframe app with CICS screens for employees and HR, routed by role, plus batch programs for logins, leave reports and payslips.</p>
-            <ul class="tags"><li>COBOL</li><li>CICS</li><li>DB2</li><li>VSAM</li><li>JCL</li></ul>
-            <div class="foot"><span>Built in the TCS mainframe programme</span></div></article>
-          <article class="proj"><header><h3>Pedestrian detection and tracking</h3><time>Apr 2025</time></header>
-            <p>Real-time detection and tracking for traffic safety, with explainable-AI views, heatmaps, zone monitoring and dwell-time analytics.</p>
-            <ul class="tags"><li>YOLOv10</li><li>DeepSORT</li><li>OpenCV</li><li>XAI</li></ul>
-            <div class="foot"><a href="https://github.com/Gautham0901/Pedestrian-Detection-System">View the code</a></div></article>
-          <article class="proj"><header><h3>RECampus</h3><time>Feb 2025</time></header>
-            <p>A campus platform with real-time chat, event scheduling, peer mentorship and AI-driven recommendations.</p>
-            <ul class="tags"><li>Flask</li><li>SQLite</li><li>JavaScript</li></ul>
-            <div class="foot"><span class="award">1st place, HappyFox Hackathon 2025</span><a href="https://github.com/Gautham0901/RECampus">View the code</a></div></article>
-          <article class="proj"><header><h3>Credit risk prediction</h3><time>ML</time></header>
-            <p>Scores a customer as good or bad credit risk with a random forest, and shows the analysis and feature importance behind it.</p>
-            <ul class="tags"><li>scikit-learn</li><li>Streamlit</li></ul>
-            <div class="foot"><a href="https://github.com/Gautham0901/Credit-Risk-Prediction">View the code</a></div></article>
-          <article class="proj"><header><h3>Rule-based Gmail processor</h3><time>Automation</time></header>
-            <p>Pulls mail through the Gmail API into SQLite and applies your own rules to label it and mark it read or unread.</p>
-            <ul class="tags"><li>Gmail API</li><li>OAuth2</li><li>SQLite</li></ul>
-            <div class="foot"><a href="https://github.com/Gautham0901/Gmail-processor">View the code</a></div></article>
-          <article class="proj"><header><h3>Face spoofing detection</h3><time>May 2024</time></header>
-            <p>Tells a real face from a photo or screen held up to the camera, in real time.</p>
-            <ul class="tags"><li>PyTorch</li><li>Computer vision</li></ul>
-            <div class="foot"><a href="https://github.com/Gautham0901/Spoofing_detection">View the code</a></div></article>
-        </div>
-        <button class="next" data-go="evaluator" type="button">Hand off to Evaluator <i>→ wins</i></button>
-      </article>
-
-      <article class="result" data-for="evaluator">
-        <h2>Wins and certificates</h2>
-        <ul class="plain">
-          <li><strong>1st place, HappyFox Hackathon 2025</strong>, out of many competing teams</li>
-          <li>Prize for a social impact project in the college design thinking competition</li>
-          <li>Elite Silver in NPTEL's Foundations of IoT Edge ML (2024)</li>
-          <li>Google Cloud Study Jam (2023)</li>
-          <li>Internship in Python with AI &amp; ML at NSIC Technical Service Centre (2023)</li>
-          <li>Technical head for IEEE events, and organiser of the gaming event at Recharge Fest '24</li>
-        </ul>
-        <button class="next" data-go="courier" type="button">Hand off to Courier <i>→ contact</i></button>
-      </article>
-
-      <article class="result contact" data-for="courier">
-        <h2>Let's talk</h2>
-        <p class="lead">I'm glad to hear about mainframe modernization, agentic AI, or anything that needs both.</p>
-        <a class="big" href="mailto:gauthamkrishna0901@gmail.com"><span>email</span>gauthamkrishna0901@gmail.com</a>
-        <a class="big" href="https://www.linkedin.com/in/gauthambgk"><span>linkedin</span>linkedin.com/in/gauthambgk</a>
-        <a class="big" href="https://github.com/Gautham0901"><span>github</span>github.com/Gautham0901</a>
-        <p class="foot-note">pipeline complete. thanks for running it.</p>
-      </article>
-    </div>
-
-    <div class="ask">
-      <form id="ask" autocomplete="off">
-        <label class="sr" for="q">Ask the orchestrator</label>
-        <input id="q" placeholder="Ask the orchestrator, e.g. what has he built?">
-        <button type="submit">Route</button>
-      </form>
-      <div class="chips">
-        <button type="button" data-q="Who is Gautham?">Who is Gautham?</button>
-        <button type="button" data-q="What has he built?">What has he built?</button>
-        <button type="button" data-q="Which tools does he use?">Which tools?</button>
-        <button type="button" data-q="How do I reach him?">How do I reach him?</button>
       </div>
+
+      <figure class="sketch">
+        <div class="tabs" role="tablist" aria-label="Sketches">
+          <button role="tab" data-scene="work" aria-selected="true">Day job</button>
+          <button role="tab" data-scene="web" aria-selected="false">Side projects</button>
+          <button role="tab" data-scene="learn" aria-selected="false">Learning</button>
+        </div>
+        <pre id="art" aria-hidden="true"></pre>
+        <figcaption id="cap"></figcaption>
+        <p class="sr">Three sketches drawn in text characters. Day job: a mainframe sends work to three AI agents, a planner, a builder and a tester, and gets the result back. Side projects: a browser where a prompt turns into a web app. Learning: a checklist of AI tools tried, with SAS code and business basics in progress.</p>
+      </figure>
     </div>
-  </section>
-</main>
+
+    <section class="block" id="now" aria-labelledby="now-h">
+      <h2 id="now-h">Now</h2>
+      <div class="body">
+        <ul class="now">
+          <li>Building LangGraph and LangChain agents for the mainframe SDLC on TCS's modernization initiative.</li>
+          <li>Automating 3270 screen testing with py3270, so nobody has to tab through green screens by hand.</li>
+          <li>Wiring up AI automations in n8n: workflows that take a trigger, call an LLM or an API, and do the boring part.</li>
+          <li>Creating agents for business solutions in GitHub Copilot.</li>
+          <li>Building solutions with Claude, using skills, plugins and agents to package workflows so they can be reused.</li>
+          <li>Exploring Devin AI for routine engineering and maintenance work, and where it actually saves time.</li>
+          <li>Building web apps with AI as a pair programmer: I describe what I want, we build it together, and I fix what it gets wrong.</li>
+          <li>Learning SAS programming, and reading up on business: how companies make money, and why the software I build matters to them.</li>
+          <li>Learning multi-agent orchestration properly, mostly by breaking things.</li>
+        </ul>
+        <p class="note">Updated December 2026.</p>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+      <div class="body">
+        <article class="job">
+          <header><h3>Associate Systems Engineer</h3><span class="when">Dec 2025 to now</span></header>
+          <p class="where">Tata Consultancy Services</p>
+          <div class="sub">
+            <h4>Mainframe Modernization Strategic Initiative</h4>
+            <span class="when">Feb 2026 to now</span>
+            <ul>
+              <li>Building agentic frameworks with LangGraph and LangChain that support engineers across the mainframe software lifecycle.</li>
+              <li>Automating 3270 screen testing with py3270.</li>
+              <li>Contributing to a retail banking mainframe application in COBOL, CICS, DB2, VSAM and JCL.</li>
+            </ul>
+          </div>
+          <div class="sub">
+            <h4>Mainframe initial learning programme</h4>
+            <span class="when">Dec 2025 to Jan 2026</span>
+            <ul>
+              <li>Trained on COBOL batch and online programs, CICS, DB2, VSAM and JCL.</li>
+              <li>Built an employee leave management system end to end as the capstone.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <header><h3>Intern, Python with AI &amp; ML</h3><span class="when">Jan 2023</span></header>
+          <p class="where">NSIC Technical Service Centre</p>
+        </article>
+        <article class="job">
+          <header><h3>B.Tech, Artificial Intelligence &amp; Machine Learning</h3><span class="when">2021 to 2025</span></header>
+          <p class="where">Rajalakshmi Engineering College, Chennai. CGPA 8.12.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="proj-h">
+      <h2 id="proj-h">Projects</h2>
+      <div class="body">
+        <p>A few things I've built, newest first. Open one for the problem, what I made, and how it turned out.</p>
+        <div class="projects">
+
+          <details class="proj">
+            <summary><h3>Employee leave management system</h3><span class="yr">2026</span><p class="one">A full mainframe application, from CICS screens to batch jobs.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>Employees and HR need one system for leave: applying, approving, reporting, and feeding it into payroll.</dd>
+                <dt>What I built</dt><dd>Online CICS screens for employees and HR with role-based routing, plus batch programs that create logins, report on leave and process payslips.</dd>
+                <dt>Outcome</dt><dd>My capstone for the TCS mainframe programme. It touched every part of the stack I'd just learned.</dd>
+              </dl>
+              <p class="stack">COBOL, CICS, DB2, VSAM, JCL</p>
+            </div>
+          </details>
+
+          <details class="proj">
+            <summary><h3>Pedestrian detection and tracking</h3><span class="yr">2025</span><p class="one">Real-time tracking of people for traffic safety analysis.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>Counting pedestrians isn't enough for road safety. You need to know where they walk and where they linger.</dd>
+                <dt>What I built</dt><dd>Detection with YOLOv10 and tracking with DeepSORT, so each person keeps an ID across frames. On top of that: heatmaps, zone monitoring, dwell time, and explainable-AI views that show why the model fired.</dd>
+                <dt>Outcome</dt><dd>One tool with a desktop app, a web UI and a Streamlit dashboard, trained on the CrowdHuman dataset.</dd>
+              </dl>
+              <p class="stack">Python, YOLOv10, DeepSORT, OpenCV, XAI <a href="https://github.com/Gautham0901/Pedestrian-Detection-System">Code</a></p>
+            </div>
+          </details>
+
+          <details class="proj">
+            <summary><h3>RECampus</h3><span class="yr">2025</span><p class="one">A campus platform that won the HappyFox Hackathon.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>Campus life is scattered across group chats, notice boards and word of mouth.</dd>
+                <dt>What I built</dt><dd>A full-stack platform with real-time chat, event scheduling, peer mentorship and AI-driven content recommendations.</dd>
+                <dt>Outcome</dt><dd><span class="prize">1st place at HappyFox Hackathon 2025</span>, which led to an interview and an offer.</dd>
+              </dl>
+              <p class="stack">Flask, SQLite, JavaScript, HTML/CSS <a href="https://github.com/Gautham0901/RECampus">Code</a></p>
+            </div>
+          </details>
+
+          <details class="proj">
+            <summary><h3>Rule-based Gmail processor</h3><span class="yr">Automation</span><p class="one">Your inbox, sorted by rules you write once.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>Sorting email by hand every day is slow and easy to get wrong.</dd>
+                <dt>What I built</dt><dd>A Python app that pulls mail through the Gmail API into SQLite and applies rules on sender, subject, body and date, matching all or any of them.</dd>
+                <dt>Outcome</dt><dd>Messages get labelled and marked read or unread automatically, and labels are created if they don't exist yet.</dd>
+              </dl>
+              <p class="stack">Python, Gmail API, OAuth2, SQLite <a href="https://github.com/Gautham0901/Gmail-processor">Code</a></p>
+            </div>
+          </details>
+
+          <details class="proj">
+            <summary><h3>Credit risk prediction</h3><span class="yr">ML</span><p class="one">Good or bad credit risk, with the reasons shown.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>A risk score is only useful if someone can see what's driving it.</dd>
+                <dt>What I built</dt><dd>A random forest classifier in a Streamlit app, with pages for exploring the data, checking model performance and scoring a new customer.</dd>
+                <dt>Outcome</dt><dd>Instant good or bad risk predictions, alongside the feature importance behind them.</dd>
+              </dl>
+              <p class="stack">Python, scikit-learn, Streamlit <a href="https://github.com/Gautham0901/Credit-Risk-Prediction">Code</a></p>
+            </div>
+          </details>
+
+          <details class="proj">
+            <summary><h3>Face spoofing detection</h3><span class="yr">2024</span><p class="one">Telling a real face from a photo of one.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>Face recognition can be fooled by holding up a photo or a screen.</dd>
+                <dt>What I built</dt><dd>A liveness detection model with its own data collection, train/test split and training pipeline.</dd>
+                <dt>Outcome</dt><dd>Real versus fake detection running live from a webcam.</dd>
+              </dl>
+              <p class="stack">Python, PyTorch, computer vision <a href="https://github.com/Gautham0901/Spoofing_detection">Code</a></p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Tools</h2>
+      <div class="body">
+        <dl class="skills">
+          <div><dt>Mainframe</dt><dd>COBOL (batch and online), CICS, DB2, VSAM, JCL, py3270</dd></div>
+          <div><dt>AI and agents</dt><dd>LangGraph, LangChain, LLM APIs, PyTorch, Keras, scikit-learn, YOLO, OpenCV</dd></div>
+          <div><dt>AI dev tools</dt><dd>GitHub Copilot (custom agents), Claude (skills, plugins, agents), Devin AI</dd></div>
+          <div><dt>Automation</dt><dd>n8n, AI-powered workflows, API integrations, Python scripting</dd></div>
+          <div><dt>Web apps</dt><dd>AI-assisted development, Flask, Streamlit, JavaScript, HTML/CSS</dd></div>
+          <div><dt>Data and more</dt><dd>SQL, SQLite, Power BI, Java, and SAS (learning)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">Also</h2>
+      <div class="body">
+        <ul class="plain">
+          <li>I learn by building. If a new tool shows up, I'd rather make something small with it than read about it.</li>
+          <li><strong>1st place, HappyFox Hackathon 2025.</strong></li>
+          <li>Prize for a social impact project in my college's design thinking competition.</li>
+          <li>Technical head for IEEE events at college, and organiser of the gaming event at Recharge Fest '24.</li>
+          <li>Elite Silver in NPTEL's Foundations of IoT Edge ML (2024), and the Google Cloud Study Jam (2023).</li>
+          <li>I speak Tamil, English, Telugu and Hindi.</li>
+          <li>When I'm not at a keyboard, I'm usually behind a camera.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div class="body">
+        <p class="say">If you're building something with AI, on a mainframe or anywhere else, I'd like to hear about it.</p>
+        <a class="mail" href="mailto:gauthamkrishna0901@gmail.com">gauthamkrishna0901@gmail.com</a>
+        <div class="elsewhere">
+          <a href="https://www.linkedin.com/in/gauthambgk">LinkedIn</a>
+          <a href="https://github.com/Gautham0901">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Gautham B, <span id="yr">2026</span></span>
+    <span>Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages.</span>
+  </footer>
+</div>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $ = s => document.querySelector(s);
-  const stage = $('#graph'), wires = $('#wires'), logEl = $('#log'), out = $('#out');
-  const who = $('#who'), stateEl = $('#state');
-  const NS = 'http://www.w3.org/2000/svg';
-  const nodes = {}; document.querySelectorAll('.node').forEach(n => nodes[n.dataset.agent] = n);
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-  const AGENTS = {
-    profile:   {name:'Profile agent',   log:[['k','load_document("resume.pdf")'],['','extracting name, role, focus'],['','resolved: Gautham B, Associate Systems Engineer @ TCS'],['ok','✓ profile ready']]},
-    planner:   {name:'Planner agent',   log:[['k','plan_timeline(since=2021)'],['','found 4 milestones across education and work'],['','ordering newest first'],['ok','✓ timeline ready']]},
-    toolsmith: {name:'Toolsmith agent', log:[['k','list_tools(scope="all")'],['','mainframe: 6 · ai: 8 · apps: 8'],['','grouping by domain'],['ok','✓ toolbelt ready']]},
-    builder:   {name:'Builder agent',   log:[['k','fetch_repos(user="Gautham0901")'],['','6 projects selected, 5 with public code'],['','attaching outcomes: 1 hackathon win'],['ok','✓ projects ready']]},
-    evaluator: {name:'Evaluator agent', log:[['k','score(achievements)'],['','1st place · HappyFox Hackathon 2025'],['','2 certifications verified'],['ok','✓ evaluation ready']]},
-    courier:   {name:'Courier agent',   log:[['k','open_channels()'],['','email · linkedin · github'],['','all channels reachable'],['ok','✓ ready to deliver your message']]}
-  };
-  const ORDER = ['profile','planner','toolsmith','builder','evaluator','courier'];
-  const EDGES = [['profile','planner'],['planner','toolsmith'],['planner','builder'],['toolsmith','builder'],['builder','evaluator'],['builder','courier'],['evaluator','courier']];
+  /* hand-drawn underline: measure, then draw once */
+  const ul = document.getElementById('ul');
+  ul.style.setProperty('--len', ul.getTotalLength());
+  requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('hero').classList.add('drawn')));
 
-  /* ── wires ── */
-  const lines = {};
-  EDGES.forEach(([a,b]) => { const l = document.createElementNS(NS,'line'); wires.appendChild(l); lines[a+'>'+b] = l; });
-  const center = n => { const s = stage.getBoundingClientRect(), r = n.getBoundingClientRect(); return [r.left - s.left + r.width/2, r.top - s.top + r.height/2]; };
-  function drawWires(){
-    EDGES.forEach(([a,b]) => { const l = lines[a+'>'+b], [x1,y1] = center(nodes[a]), [x2,y2] = center(nodes[b]);
-      l.setAttribute('x1',x1); l.setAttribute('y1',y1); l.setAttribute('x2',x2); l.setAttribute('y2',y2); });
-  }
-  const edgeOf = (a,b) => lines[a+'>'+b] || lines[b+'>'+a];
+  /* theme toggle */
+  const root = document.documentElement, tbtn = document.getElementById('theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const syncBtn = () => { const d = isDark(); tbtn.textContent = d ? 'Light' : 'Dark'; tbtn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); };
+  tbtn.addEventListener('click', () => { const next = isDark() ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} syncBtn(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncBtn); syncBtn();
 
-  /* message pulse travelling along a wire */
-  function pulse(a, b, ms = 650){
-    return new Promise(res => {
-      const l = edgeOf(a,b); if (!l || reduce) { if (l) l.classList.add('used'); return res(); }
-      l.classList.add('hot');
-      const [x1,y1] = center(nodes[a]), [x2,y2] = center(nodes[b]);
-      const dots = [0, 120, 240].map(() => { const c = document.createElementNS(NS,'circle'); c.setAttribute('r', 4); wires.appendChild(c); return c; });
-      const t0 = performance.now();
-      const step = now => {
-        let done = true;
-        dots.forEach((c, i) => {
-          const t = Math.min(1, Math.max(0, (now - t0 - i*90) / ms)); if (t < 1) done = false;
-          const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
-          c.setAttribute('cx', x1 + (x2-x1)*e); c.setAttribute('cy', y1 + (y2-y1)*e); c.setAttribute('opacity', t >= 1 ? 0 : 1 - i*.3);
-        });
-        if (!done) requestAnimationFrame(step); else { dots.forEach(c => c.remove()); l.classList.remove('hot'); l.classList.add('used'); res(); }
-      };
-      requestAnimationFrame(step);
-    });
-  }
-
-  /* ── stats ── */
-  let handoffs = 0, t0 = null, timer = null; const finished = new Set();
-  const stat = () => { $('#s-done').textContent = finished.size; $('#s-hand').textContent = handoffs; };
-  function clockOn(){ if (timer) return; t0 = t0 || performance.now(); timer = setInterval(() => $('#s-time').textContent = ((performance.now() - t0)/1000).toFixed(1)+'s', 100); }
-  function clockOff(){ clearInterval(timer); timer = null; }
-
-  /* ── log ── */
+  /* ── the ASCII sketches ── */
+  const W = 52;
+  const pre = document.getElementById('art'), cap = document.getElementById('cap');
+  const esc = c => c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c;
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-  function line(cls, text){ const li = document.createElement('li'); if (cls) li.className = cls; li.textContent = text; logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight; return li; }
-  async function typeLine(cls, text, token){
-    const li = line(cls, ''); if (reduce) { li.textContent = text; return; }
-    for (let i = 1; i <= text.length; i += 2) { if (token !== runToken) { li.textContent = text; return; } li.textContent = text.slice(0, i); await wait(8); }
-    li.textContent = text;
+  const toGrid = a => a.map(l => l.padEnd(W).slice(0, W).split(''));
+  let token = 0;            // bumps whenever the scene changes
+  let paint = () => {};     // current scene's renderer
+  function draw(grid, style){ // style(y,x,ch) -> [ch, cls]
+    let html = '';
+    grid.forEach((row, y) => { row.forEach((ch, x) => { const [c, cls] = style ? style(y, x, ch) : [ch, '']; html += cls ? `<span class="${cls}">${esc(c)}</span>` : esc(c); }); html += '\n'; });
+    pre.innerHTML = html;
   }
 
-  /* ── running an agent ── */
-  let current = null, runToken = 0, busy = false;
-  function show(id){
-    out.querySelectorAll('.result').forEach(r => r.classList.toggle('show', r.dataset.for === id));
-    out.scrollTop = 0;
-    if (matchMedia('(max-width:960px)').matches && id !== 'orchestrator') $('.trace').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
-  }
-  function setState(s, label){ stateEl.className = 'state ' + s; stateEl.textContent = label || s; }
-
-  async function runAgent(id, {from, token = ++runToken} = {}){
-    clockOn();
-    if (from && from !== id) { handoffs++; stat(); line('', `handoff ${from} → ${id}`); await pulse(from, id); if (token !== runToken) return false; }
-    Object.values(nodes).forEach(n => n.classList.remove('current','thinking'));
-    const n = nodes[id]; n.classList.add('current','thinking'); current = id;
-    who.textContent = AGENTS[id].name; setState('thinking','thinking…');
-    for (const [c,t] of AGENTS[id].log) { await typeLine(c, t, token); if (token !== runToken) { n.classList.remove('thinking'); return false; } await wait(170); }
-    n.classList.remove('thinking'); n.classList.add('done'); finished.add(id); stat();
-    setState('done','done'); show(id);
-    if (finished.size === ORDER.length) clockOff();
-    return true;
-  }
-
-  /* click / keyboard on nodes (click without drag) */
-  Object.entries(nodes).forEach(([id, n]) => {
-    n.addEventListener('click', e => { if (n.dataset.dragged === '1') { n.dataset.dragged = ''; return; } stopPipeline(); runAgent(id, {from: current}); });
-  });
-  out.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; stopPipeline(); runAgent(b.dataset.go, {from: current === 'orchestrator' ? null : current}); });
-
-  /* ── run whole pipeline ── */
-  const runBtn = $('#run'); let piping = false;
-  function stopPipeline(){ if (!piping) return; piping = false; runBtn.setAttribute('aria-pressed','false'); runBtn.querySelector('span').textContent = 'Run pipeline'; runBtn.querySelector('path').setAttribute('d','M2 1l9 5-9 5z'); }
-  runBtn.addEventListener('click', async () => {
-    if (piping) { stopPipeline(); runToken++; setState('idle','paused'); Object.values(nodes).forEach(n => n.classList.remove('thinking')); return; }
-    piping = true; runBtn.setAttribute('aria-pressed','true'); runBtn.querySelector('span').textContent = 'Pause'; runBtn.querySelector('path').setAttribute('d','M2 1h3v10H2zM7 1h3v10H7z');
-    // fresh run
-    finished.clear(); handoffs = 0; t0 = null; stat(); Object.values(nodes).forEach(n => n.classList.remove('done','current'));
-    Object.values(lines).forEach(l => l.classList.remove('used','hot'));
-    logEl.innerHTML = ''; line('k','orchestrator.run(pipeline="meet-gautham")');
-    const token = ++runToken; let prev = null;
-    for (const id of ORDER) {
-      if (!piping || token !== runToken) return;
-      const ok = await runAgent(id, {from: prev, token}); if (!ok) return;
-      prev = id; await wait(900);
-    }
-    if (piping && token === runToken) { line('ok','pipeline complete · 6/6 agents · '+handoffs+' handoffs'); stopPipeline(); }
-  });
-
-  /* ── ask the orchestrator: keyword router ── */
+  /* Scene 1: day job */
+  const WORK = toGrid([
+".----------------------.",
+"|  MAINFRAME     LPAR1 |",
+"|======================|",
+"|  o   o   o   o   o   |",
+"|----------------------|            .--------------.",
+"|  ||||||||||||||||||  |    +------>|   planner    |",
+"|  ||||||||||||||||||  |    |       '------.-------'",
+"|======================|    |              |",
+"|  o   o   o   o   o   |    |              v",
+"|----------------------|----+       .--------------.",
+"|  COBOL  CICS  DB2    |    |       |   builder    |",
+"|  JCL    VSAM  BATCH  |    |       '------.-------'",
+"|======================|    |              |",
+"|  o   o   o   o   o   |    |              v",
+"'----------------------'    |       .--------------.",
+"   ||              ||       +<------|   tester     |",
+" ======          ======             '--------------'"]);
+  const lights = []; WORK.forEach((r, y) => r.forEach((c, x) => { if (c === 'o' && x < 23) lights.push(y + ',' + x); }));
+  const lightOn = new Set();
+  const blink = () => { lightOn.clear(); lights.forEach(k => { if (Math.random() < .35) lightOn.add(k); }); };
+  const BOXES = {
+    mainframe: {r:[0,14], c:[0,23],  label:[1,3,11],  text:'<b>The mainframe.</b> Where the COBOL programs, CICS transactions and DB2 data live, and where the work starts.'},
+    planner:   {r:[4,6],  c:[36,51], label:[5,40,46], text:'<b>Planner agent.</b> Reads the job and the code around it, and decides what needs to change.'},
+    builder:   {r:[9,11], c:[36,51], label:[10,40,46],text:'<b>Builder agent.</b> Makes the change: code, JCL, documentation.'},
+    tester:    {r:[14,16],c:[36,51], label:[15,40,45],text:'<b>Tester agent.</b> Drives the 3270 screens and checks nothing broke. This is where py3270 comes in.'}
+  };
+  const WORK_CAP = '<b>Day job.</b> A job leaves the mainframe, agents plan, build and test the change, and the result goes back. Hover a box to see what it does.';
+  const seg = (y1,x1,y2,x2) => { const p=[[y1,x1]]; const dy=Math.sign(y2-y1), dx=Math.sign(x2-x1); let y=y1,x=x1; while(y!==y2||x!==x2){y+=dy;x+=dx;p.push([y,x]);} return p; };
   const ROUTES = [
-    ['courier',  /(contact|reach|email|mail|hire|linkedin|talk|connect|phone)/],
-    ['builder',  /(project|built|build|made|work on|portfolio|code|repo|github|app)/],
-    ['toolsmith',/(skill|tool|stack|tech|language|cobol|python|langgraph|know)/],
-    ['evaluator',/(award|win|won|hackathon|cert|achiev|prize)/],
-    ['planner',  /(career|experience|job|tcs|timeline|history|education|college|degree|study)/],
-    ['profile',  /(who|about|gautham|yourself|intro|hello|hi\b)/]
+    {to:'planner',   path:[...seg(9,24,9,28), ...seg(8,28,5,28), ...seg(5,29,5,35)]},
+    {to:'builder',   path:seg(7,43,8,43)},
+    {to:'tester',    path:seg(12,43,13,43)},
+    {to:'mainframe', path:[...seg(15,35,15,28), ...seg(14,28,9,28), ...seg(9,27,9,24)]}
   ];
-  async function ask(q){
-    const text = q.trim(); if (!text) return;
-    stopPipeline();
-    line('', '› "' + text.slice(0,80) + '"');
-    const hit = ROUTES.find(([, re]) => re.test(text.toLowerCase()));
-    const target = hit ? hit[0] : 'profile';
-    await typeLine('k', `router: intent → ${target}${hit ? '' : ' (no confident match, defaulting)'}`, runToken);
-    runAgent(target, {from: current && current !== target ? current : null});
+  let packet = null, hotBox = null, hover = null;
+  const paintWork = () => draw(WORK, (y, x, ch) => {
+    if (packet && packet[0] === y && packet[1] === x) return ['*', 'hot'];
+    if (lights.includes(y + ',' + x)) return [ch, lightOn.has(y + ',' + x) ? 'lit' : 'dim'];
+    const b = hover || hotBox;
+    if (b && BOXES[b].label[0] === y && x >= BOXES[b].label[1] && x <= BOXES[b].label[2]) return [ch, 'hot'];
+    return [ch, ''];
+  });
+  async function playWork(t){
+    paint = paintWork; cap.innerHTML = WORK_CAP; blink(); paintWork();
+    await wait(900);
+    for (const r of ROUTES) {
+      for (const p of r.path) { if (t !== token) return false; packet = p; paintWork(); await wait(70); }
+      packet = null; hotBox = r.to; if (!hover) cap.innerHTML = BOXES[r.to].text; paintWork();
+      if (r.to === 'mainframe') for (let i = 0; i < 6; i++) { blink(); paintWork(); await wait(120); }
+      await wait(1500); if (t !== token) return false;
+      hotBox = null; paintWork();
+    }
+    if (!hover) cap.innerHTML = WORK_CAP;
+    await wait(1200);
+    return t === token;
   }
-  $('#ask').addEventListener('submit', e => { e.preventDefault(); const i = $('#q'); ask(i.value); i.value = ''; });
-  document.querySelectorAll('.chips [data-q]').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+  setInterval(() => { if (paint === paintWork && !packet) { blink(); paintWork(); } }, 900);
+  pre.addEventListener('pointermove', e => {
+    if (paint !== paintWork) return;
+    const r = pre.getBoundingClientRect(), y = Math.floor((e.clientY - r.top) / (r.height / WORK.length)), x = Math.floor((e.clientX - r.left) / (r.width / W));
+    const name = Object.keys(BOXES).find(n => { const b = BOXES[n]; return y >= b.r[0] && y <= b.r[1] && x >= b.c[0] && x <= b.c[1]; }) || null;
+    if (name !== hover) { hover = name; cap.innerHTML = name ? BOXES[name].text : WORK_CAP; paintWork(); }
+  });
+  pre.addEventListener('pointerleave', () => { if (hover) { hover = null; cap.innerHTML = WORK_CAP; paintWork(); } });
 
-  /* ── dragging nodes ── */
-  Object.values(nodes).forEach(n => {
-    let sx, sy, ox, oy, moved = false, id = null;
-    n.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return; id = e.pointerId; moved = false;
-      const s = stage.getBoundingClientRect(); sx = e.clientX; sy = e.clientY;
-      ox = parseFloat(n.style.left) / 100 * s.width; oy = parseFloat(n.style.top) / 100 * s.height;
+  /* Scene 2: side projects (a prompt becomes an app) */
+  const PROMPT = 'a campus app with chat and events';
+  const WEB = [
+".--------------------------------------------------.",
+"| o o o   my-next-idea.app                         |",
+"|--------------------------------------------------|",
+"|  > ",
+"|                                                  |",
+"|  RECampus              Events   Chat   Mentors   |",
+"|  ---------------------------------------------   |",
+"|  .--------------.  .--------------------------.  |",
+"|  | Hackathon    |  | # general                |  |",
+"|  | Fri, 6 pm    |  | anyone up for a review?  |  |",
+"|  | [ Join ]     |  | sure, after class        |  |",
+"|  '--------------'  '--------------------------'  |",
+"|                                                  |",
+"|  built with an AI pair programmer, fixed by me   |",
+"'--------------------------------------------------'"];
+  async function playWeb(t){
+    cap.innerHTML = '<b>Side projects.</b> Web apps and business tools built with AI: Copilot and Claude agents, and AI as a pair programmer. I describe what I want, we build it together, and I fix what it gets wrong.';
+    const lines = WEB.map((l, i) => i === 3 ? '|  > ' : (i <= 2 || i === WEB.length - 1 ? l : '|'));
+    const g = () => toGrid(lines.map((l, i) => (i >= 3 && i < WEB.length - 1) ? (l.padEnd(W - 1) + '|') : l));
+    let typed = '';
+    paint = () => draw(g(), (y, x, ch) => {
+      if (y === 3 && x === 4 + typed.length && typed.length < PROMPT.length) return ['_', 'hot'];
+      if (y === 3 && x >= 4 && x < 4 + typed.length) return [ch, 'hot'];
+      return [ch, ''];
     });
-    n.addEventListener('pointermove', e => {
-      if (e.pointerId !== id) return;
-      const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (!moved && Math.hypot(dx, dy) < 5) return;
-      if (!moved) { moved = true; n.setPointerCapture(id); n.classList.add('dragging'); }
-      const s = stage.getBoundingClientRect();
-      const x = Math.min(s.width - 40, Math.max(40, ox + dx)), y = Math.min(s.height - 30, Math.max(30, oy + dy));
-      n.style.left = (x / s.width * 100) + '%'; n.style.top = (y / s.height * 100) + '%';
-      drawWires();
+    paint(); await wait(500);
+    for (const c of PROMPT) { if (t !== token) return false; typed += c; lines[3] = '|  > ' + typed; paint(); await wait(45); }
+    await wait(500);
+    for (let i = 4; i < WEB.length - 1; i++) { if (t !== token) return false; lines[i] = WEB[i]; paint(); await wait(110); }
+    await wait(3600);
+    return t === token;
+  }
+
+  /* Scene 3: learning */
+  const LEARN = [
+".--------------------------------------------------.",
+"|  learning.log                          Dec 2026  |",
+"|--------------------------------------------------|",
+"|  [x] LangGraph multi-agent patterns              |",
+"|  [x] n8n workflows that call an LLM              |",
+"|  [x] Claude skills, plugins and agents           |",
+"|  [x] Copilot agents for business problems        |",
+"|  [x] Devin for maintenance work                  |",
+"|  [ ] SAS programming                             |",
+"|        data work.south;                          |",
+"|          set raw.sales;                          |",
+"|          where region = \"South\";                 |",
+"|        run;                                      |",
+"|  [ ] how businesses actually make money          |",
+"|  [ ] whatever shows up next                      |",
+"|                                                  |",
+"|  rule: build something small with it first       |",
+"'--------------------------------------------------'"];
+  async function playLearn(t){
+    cap.innerHTML = '<b>Learning.</b> SAS programming right now, the business side of things, and every AI tool that might make engineering faster. My rule is to build something small with a new tool before reading too much about it.';
+    const shown = LEARN.map((l, i) => (i <= 2 || i === LEARN.length - 1) ? l : '|' + ' '.repeat(W - 2) + '|');
+    let cursor = null;
+    paint = () => draw(toGrid(shown), (y, x, ch) => {
+      if (cursor && cursor[0] === y && cursor[1] === x) return [' ', 'cur'];
+      if (y >= 3 && LEARN[y].slice(3, 6) === '[x]' && x >= 3 && x <= 5) return [ch, 'hot'];
+      if (y >= 9 && y <= 12 && x > 0 && x < W - 1) return [ch, 'lit'];
+      return [ch, ''];
     });
-    const end = e => { if (e.pointerId !== id) return; id = null; if (moved) { n.dataset.dragged = '1'; n.classList.remove('dragging'); } };
-    n.addEventListener('pointerup', end); n.addEventListener('pointercancel', end);
+    paint(); await wait(400);
+    for (let i = 3; i < LEARN.length - 1; i++) {
+      if (t !== token) return false;
+      shown[i] = LEARN[i]; cursor = [i, LEARN[i].trimEnd().length - (LEARN[i].trimEnd().endsWith('|') ? 0 : 0)];
+      const end = LEARN[i].replace(/\s+\|$/, '').length; cursor = [i, Math.min(W - 2, end + 1)];
+      paint(); await wait(i >= 9 && i <= 12 ? 220 : 160);
+    }
+    cursor = [14, 32];
+    for (let k = 0; k < 8; k++) { if (t !== token) return false; cursor = k % 2 ? null : [14, 32]; paint(); await wait(380); }
+    cursor = null; paint(); await wait(1200);
+    return t === token;
+  }
+
+  /* tabs + auto tour (stops once someone picks a tab) */
+  const SCENES = {work: playWork, web: playWeb, learn: playLearn}, ORDER = ['work', 'web', 'learn'];
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  let touring = !reduce;
+  function select(name){ tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.scene === name))); }
+  async function run(name, loopSame){
+    const t = ++token; select(name); packet = null; hotBox = null; hover = null;
+    do {
+      const ok = await SCENES[name](t);
+      if (!ok || t !== token) return;
+      if (touring) { name = ORDER[(ORDER.indexOf(name) + 1) % ORDER.length]; select(name); }
+    } while (touring || loopSame);
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => { if (reduce) return; touring = false; run(b.dataset.scene, b.dataset.scene === 'work'); });
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
+    });
   });
 
-  /* ── boot: one orchestrated entrance ── */
-  addEventListener('resize', drawWires);
-  if (document.fonts) document.fonts.ready.then(drawWires);
-  drawWires();
-  (async () => {
-    if (reduce) { stage.classList.add('booted'); return; }
-    Object.values(lines).forEach(l => l.style.opacity = 0);
-    stage.classList.add('booted');
-    const ns = ORDER.map(id => nodes[id]);
-    ns.forEach(n => n.style.opacity = 0);
-    for (const n of ns) { n.style.opacity = 1; await wait(110); }
-    for (const l of Object.values(lines)) { l.style.transition = 'opacity .3s'; l.style.opacity = 1; await wait(60); }
-    ns.forEach(n => n.style.opacity = '');
-    line('', 'awaiting a task. click an agent or press Run pipeline.');
-  })();
+  /* fit text to the card width */
+  function fit(){
+    const box = pre.parentElement, w = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2;
+    const probe = document.createElement('span'); probe.textContent = 'M'.repeat(50);
+    Object.assign(probe.style, {font: getComputedStyle(pre).font, visibility: 'hidden', position: 'absolute'});
+    document.body.appendChild(probe); const cw = probe.getBoundingClientRect().width / 50 / parseFloat(getComputedStyle(pre).fontSize); probe.remove();
+    pre.style.fontSize = Math.min(16, Math.max(8, w / (W * cw))) + 'px';
+  }
+  addEventListener('resize', fit);
+  fit();
+  if (reduce) { paint = paintWork; cap.innerHTML = WORK_CAP; blink(); paintWork(); tabs.forEach(b => b.addEventListener('click', () => {
+      const n = b.dataset.scene; select(n);
+      if (n === 'work') { paint = paintWork; cap.innerHTML = WORK_CAP; paintWork(); } else SCENES[n](++token);
+    })); }
+  else run('work');
+  if (document.fonts) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
