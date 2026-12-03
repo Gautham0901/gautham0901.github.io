@@ -5,8 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gautham B</title>
 <meta name="description" content="Gautham B builds with AI: agents for the mainframe at Tata Consultancy Services, AI-assisted web apps on the side, and always learning something new.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1F23'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-weight='700' font-size='42' fill='%23EE5A12'%3EG%3C/text%3E%3Cpath d='M14 53 C 26 50, 38 55, 50 51' stroke='%23EE5A12' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://gautham0901.github.io/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F6F3">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gautham0901.github.io/">
+<meta property="og:image" content="https://gautham0901.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gautham B: I build things with AI. A text sketch of a mainframe sending work to planner, builder and tester agents.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Gautham B">
-<meta property="og:description" content="Agents for the mainframe, AI-assisted web apps, and whatever I am learning this month.">
+<meta property="og:description" content="I build things with AI: agents for the mainframe, business solutions with Copilot and Claude, and web apps. Always learning something new.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,16 +52,16 @@ a:hover{color:var(--orange-ink)}
 @media (max-width:640px){.top nav{gap:14px;font-size:15px}.top nav a:nth-child(3){display:none}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(40px,8vw,96px);padding-bottom:clamp(48px,8vw,104px)}
-@media (max-width:920px){.hero{grid-template-columns:1fr}}
-h1{font:600 clamp(2.9rem,6.4vw,5.2rem)/1.02 var(--serif);letter-spacing:-.025em;margin:0 0 .45em;position:relative;display:inline-block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(20px,6vh,88px);padding-bottom:clamp(40px,8vh,96px);min-height:calc(100svh - 72px)}
+@media (max-width:920px){.hero{grid-template-columns:1fr;min-height:0}}
+h1{font:600 clamp(2.6rem,min(6.4vw,9.2vh),5.2rem)/1.02 var(--serif);letter-spacing:-.025em;margin:0 0 .45em;position:relative;display:inline-block}
 h1 svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.34em;overflow:visible}
 h1 path{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round}
 .intro{font-size:clamp(1.15rem,1.6vw,1.3rem);line-height:1.62;max-width:34em;margin:0 0 1em}
 mark{background:linear-gradient(100deg,transparent 0 1%,var(--marker) 2% 97%,transparent 99%);color:inherit;padding:0 .12em;border-radius:3px 6px 4px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.status{display:flex;gap:10px;align-items:baseline;color:var(--ink-2);font-size:16px;margin:1.4em 0 0}
+.status{display:flex;gap:10px;align-items:baseline;color:var(--ink-2);font-size:16px;margin:1em 0 0}
 .status i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);flex:none;transform:translateY(-1px)}
-.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:1.3em;font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:1em;font-size:17px}
 
 /* the sketch */
 figure{margin:0}
@@ -160,8 +170,46 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
 .sketch{background:var(--card)}
 .sketch pre .dim{color:var(--ink-2);opacity:.55}
 .projects{border-top-color:var(--ink)}
+
+/* liquid theme switch */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+.theme{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.theme.squish{transform:scale(.82,1.12)}
+.no-vt body,.no-vt .sketch,.no-vt section.block,.no-vt footer{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+
+/* hand-drawn marks on section titles */
+section.block > h2 span.mk{position:relative;display:inline-block}
+section.block > h2 svg.mark{position:absolute;overflow:visible;pointer-events:none}
+svg.mark path{fill:none;stroke:var(--orange);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+svg.mark.circle{left:-16%;top:-22%;width:132%;height:150%}
+svg.mark.underline,svg.mark.wave{left:-3%;bottom:-.32em;width:106%;height:.45em}
+svg.mark.double{left:-3%;bottom:-.42em;width:106%;height:.55em}
+svg.mark.arrow{left:calc(100% + 8px);top:.15em;width:2.6em;height:1.6em}
+svg.mark.star{left:calc(100% + 6px);top:-.35em;width:.95em;height:.95em}
+.js svg.mark path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js svg.mark.drawn path{transition:stroke-dashoffset .75s cubic-bezier(.6,.1,.3,1) var(--d,0s);stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.js svg.mark path{stroke-dasharray:none;stroke-dashoffset:0}}
+@media (max-width:820px){svg.mark.arrow{transform:rotate(0)}}
+
+/* ink links: the orange underline fills up like liquid on hover */
+main a:not(.mail),footer a,.links a,.elsewhere a,.mail{
+  text-decoration:none;
+  background-image:linear-gradient(var(--marker),var(--marker)),linear-gradient(var(--orange),var(--orange));
+  background-repeat:no-repeat;background-position:0 100%,0 100%;
+  background-size:100% 0%,100% 1.5px;
+  padding:0 .08em .12em;margin:0 -.08em;border-radius:2px 2px 0 0;
+  transition:background-size .38s cubic-bezier(.3,1.25,.5,1),color .2s}
+main a:not(.mail):hover,footer a:hover,.links a:hover,.elsewhere a:hover,.mail:hover,
+main a:focus-visible,.mail:focus-visible{background-size:100% 100%,100% 1.5px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){main a,.mail{transition:none}}
+
+/* pouring project cards */
+.proj .more{will-change:height}
+.proj[open] .more{animation:none}
 </style>
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');if(!document.startViewTransition)document.documentElement.classList.add('no-vt');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
@@ -182,7 +230,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
       <div>
         <h1>Hi, I'm Gautham.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="ul" d="M3 13 C 60 6, 120 16, 180 9 S 270 7, 297 11"/></svg></h1>
         <p class="intro">I build things with AI. At Tata Consultancy Services that means <mark>agents for the mainframe</mark>. Beyond that, I build <mark>business solutions with AI agents</mark> in GitHub Copilot and Claude, web apps with AI as a pair programmer, and automations in n8n.</p>
-        <p class="intro">I'm curious by default, so there's always something new on the go. Right now it's SAS programming and learning how businesses actually work.</p>
+        <p class="intro">Curious by default: right now I'm learning SAS and how businesses actually work.</p>
         <p class="status"><i aria-hidden="true"></i><span>Associate Systems Engineer at TCS, on the Mainframe Modernization Strategic Initiative</span></p>
         <div class="links">
           <a href="mailto:gauthamkrishna0901@gmail.com">Email</a>
@@ -204,7 +252,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
     </div>
 
     <section class="block" id="now" aria-labelledby="now-h">
-      <h2 id="now-h">Now</h2>
+      <h2 id="now-h" data-mark="circle">Now</h2>
       <div class="body">
         <ul class="now">
           <li>Building LangGraph and LangChain agents for the mainframe SDLC on TCS's modernization initiative.</li>
@@ -222,7 +270,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
     </section>
 
     <section class="block" id="work" aria-labelledby="work-h">
-      <h2 id="work-h">Work</h2>
+      <h2 id="work-h" data-mark="underline">Work</h2>
       <div class="body">
         <article class="job">
           <header><h3>Associate Systems Engineer</h3><span class="when">Dec 2025 to now</span></header>
@@ -257,7 +305,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
     </section>
 
     <section class="block" id="projects" aria-labelledby="proj-h">
-      <h2 id="proj-h">Projects</h2>
+      <h2 id="proj-h" data-mark="arrow">Projects</h2>
       <div class="body">
         <p>A few things I've built, newest first. Open one for the problem, what I made, and how it turned out.</p>
         <div class="projects">
@@ -339,7 +387,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
     </section>
 
     <section class="block" id="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">Tools</h2>
+      <h2 id="skills-h" data-mark="double">Tools</h2>
       <div class="body">
         <dl class="skills">
           <div><dt>Mainframe</dt><dd>COBOL (batch and online), CICS, DB2, VSAM, JCL, py3270</dd></div>
@@ -353,7 +401,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
     </section>
 
     <section class="block" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">Also</h2>
+      <h2 id="about-h" data-mark="star">Also</h2>
       <div class="body">
         <ul class="plain">
           <li>I learn by building. If a new tool shows up, I'd rather make something small with it than read about it.</li>
@@ -368,7 +416,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
     </section>
 
     <section class="block" id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
+      <h2 id="contact-h" data-mark="wave">Contact</h2>
       <div class="body">
         <p class="say">If you're building something with AI, on a mainframe or anywhere else, I'd like to hear about it.</p>
         <a class="mail" href="mailto:gauthamkrishna0901@gmail.com">gauthamkrishna0901@gmail.com</a>
@@ -396,11 +444,96 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-2);f
   ul.style.setProperty('--len', ul.getTotalLength());
   requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('hero').classList.add('drawn')));
 
+
+
+  /* project cards pour open and drain closed */
+  const wave = (w, y, amp, ph) => {
+    const pts = ['0px 0px', `${w}px 0px`];
+    for (let i = 24; i >= 0; i--) { const x = w * i / 24; pts.push(`${x.toFixed(1)}px ${(y + amp * Math.sin(i / 24 * Math.PI * 3 + ph)).toFixed(1)}px`); }
+    return `polygon(${pts.join(',')})`;
+  };
+  document.querySelectorAll('details.proj').forEach(d => {
+    const sum = d.querySelector('summary'), more = d.querySelector('.more');
+    let anim = null;
+    sum.addEventListener('click', e => {
+      if (reduce || !more.animate) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+      const opening = !d.open;
+      if (opening) d.open = true;
+      const h = more.scrollHeight, w = more.offsetWidth;
+      const frames = [];
+      for (let i = 0; i <= 10; i++) {
+        const t = i / 10, p = opening ? t : 1 - t, amp = 10 * Math.sin(Math.PI * t);
+        frames.push({height: (h * (1 - Math.pow(1 - p, 3))).toFixed(1) + 'px', clipPath: wave(w, h * p + amp, amp, t * 6), offset: t});
+      }
+      frames[opening ? 10 : 0].clipPath = wave(w, h + 20, 0, 0);
+      anim = more.animate(frames, {duration: opening ? 520 : 380, easing: 'ease-out'});
+      anim.onfinish = () => { anim = null; if (!opening) d.open = false; };
+      if (!opening) anim.oncancel = null;
+    });
+  });
+
+  /* hand-drawn marks: each section title gets its own scribble, drawn when it scrolls into view */
+  const MARKS = {
+    circle:   {vb:'0 0 120 60',  d:['M70 6 C 30 2, 4 16, 6 32 C 8 50, 50 58, 86 52 C 116 46, 120 22, 96 10 C 82 3, 56 4, 44 8']},
+    underline:{vb:'0 0 100 10',  d:['M2 6 C 25 3, 50 8, 75 5 S 95 4, 98 6']},
+    double:   {vb:'0 0 100 14',  d:['M2 4 C 30 2, 60 6, 98 3','M6 11 C 35 9, 65 12, 94 9']},
+    wave:     {vb:'0 0 100 10',  d:['M2 6 Q 8 1, 14 6 T 26 6 T 38 6 T 50 6 T 62 6 T 74 6 T 86 6 T 98 6']},
+    arrow:    {vb:'0 0 60 36',   d:['M3 6 C 18 4, 34 10, 44 26','M34 22 L 45 28 L 48 16']},
+    star:     {vb:'0 0 24 24',   d:['M12 2 L 12 22','M3 7 L 21 17','M21 7 L 3 17']}
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('h2[data-mark]').forEach(h => {
+    const m = MARKS[h.dataset.mark]; if (!m) return;
+    const span = document.createElement('span'); span.className = 'mk';
+    while (h.firstChild) span.appendChild(h.firstChild); h.appendChild(span);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'mark ' + h.dataset.mark); svg.setAttribute('viewBox', m.vb);
+    svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    m.d.forEach((d, i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.style.setProperty('--d', (i * .35) + 's'); svg.appendChild(p); });
+    span.appendChild(svg);
+    svg.querySelectorAll('path').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2));
+  });
+  if (reduce || !('IntersectionObserver' in window)) document.querySelectorAll('svg.mark').forEach(s => s.classList.add('drawn'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -25% 0px'});
+    document.querySelectorAll('svg.mark').forEach(s => io.observe(s));
+  }
+
   /* theme toggle */
   const root = document.documentElement, tbtn = document.getElementById('theme');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   const syncBtn = () => { const d = isDark(); tbtn.textContent = d ? 'Light' : 'Dark'; tbtn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); };
-  tbtn.addEventListener('click', () => { const next = isDark() ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} syncBtn(); });
+  const applyTheme = next => { root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} syncBtn(); };
+
+  /* liquid reveal: a wobbly blob grows out of the toggle until it covers the page */
+  function blob(cx, cy, r, amp, phase, n){
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2;
+      const wob = 1 + amp * (Math.sin(a * 3 + phase) * .55 + Math.sin(a * 5 - phase * 1.7) * .3 + Math.sin(a * 8 + phase * .6) * .15);
+      pts.push(`${(cx + Math.cos(a) * r * wob).toFixed(1)}px ${(cy + Math.sin(a) * r * wob).toFixed(1)}px`);
+    }
+    return `polygon(${pts.join(',')})`;
+  }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  tbtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    tbtn.classList.add('squish'); setTimeout(() => tbtn.classList.remove('squish'), 180);
+    if (reduce || !document.startViewTransition) { applyTheme(next); return; }
+    const b = tbtn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+    const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) * 1.25;
+    const vt = document.startViewTransition(() => applyTheme(next));
+    vt.ready.then(() => {
+      const steps = 14, frames = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, e = ease(t);
+        frames.push({clipPath: blob(cx, cy, Math.max(1, R * e), .22 * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (1 - t * .6), t * 7, 72), offset: t});
+      }
+      root.animate(frames, {duration: 1050, easing: 'linear', pseudoElement: '::view-transition-new(root)'});
+    });
+  });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncBtn); syncBtn();
 
   /* ── the ASCII sketches ── */
