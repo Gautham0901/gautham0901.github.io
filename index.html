@@ -287,7 +287,7 @@ main a:focus-visible,.mail:focus-visible{background-size:100% 100%,100% 1.5px;co
           <li>Building LangGraph and LangChain agents for the mainframe SDLC on TCS's modernization initiative.</li>
           <li>Automating 3270 screen testing with py3270, so nobody has to tab through green screens by hand.</li>
           <li>Wiring up AI automations in n8n: workflows that take a trigger, call an LLM or an API, and do the boring part.</li>
-          <li>Creating agents for business solutions in GitHub Copilot.</li>
+          <li>Creating agents for business solutions in GitHub Copilot, like the impact analysis and code change agents below.</li>
           <li>Building solutions with Claude, using skills, plugins and agents to package workflows so they can be reused.</li>
           <li>Exploring Devin AI for routine engineering and maintenance work, and where it actually saves time.</li>
           <li>Building web apps with AI as a pair programmer: I describe what I want, we build it together, and I fix what it gets wrong.</li>
@@ -308,6 +308,8 @@ main a:focus-visible,.mail:focus-visible{background-size:100% 100%,100% 1.5px;co
             <h4>Mainframe Modernization Strategic Initiative</h4>
             <span class="when">Feb 2026 to now</span>
             <ul>
+              <li>Built GitHub Copilot agents for impact analysis and code changes across COBOL, JCL and copybooks. Tested on a real production ticket, one developer reviewing the agents closed it within hours, and the result matched the original fix.</li>
+              <li>Built a reusable GitHub Copilot skill that generates business requirements documents from mainframe programs, usable by any agent.</li>
               <li>Building agentic frameworks with LangGraph and LangChain that support engineers across the mainframe software lifecycle.</li>
               <li>Automating 3270 screen testing with py3270.</li>
               <li>Contributing to a retail banking mainframe application in COBOL, CICS, DB2, VSAM and JCL.</li>
@@ -338,6 +340,30 @@ main a:focus-visible,.mail:focus-visible{background-size:100% 100%,100% 1.5px;co
       <div class="body">
         <p>A few things I've built, newest first. Open one for the problem, what I made, and how it turned out.</p>
         <div class="projects">
+
+          <details class="proj">
+            <summary><h3>Impact analysis and code change agents</h3><span class="yr">2026</span><p class="one">Two GitHub Copilot agents that closed a real production ticket in hours, with one developer reviewing.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>On a mainframe, even changing one variable can ripple through copybooks, JCL and COBOL programs. Finding every file it touches by hand is slow, and easy to get wrong.</dd>
+                <dt>What I built</dt><dd>An <strong>impact analysis agent</strong> that takes the ticket description, walks through the mainframe estate and writes a report: the root cause, data lineage, every impacted component with an impact matrix, and how to test after the change.<br><br>A <strong>code change agent</strong> then takes that analysis and makes all the changes it calls for, but only after a person has reviewed the analysis and approved it.</dd>
+                <dt>Outcome</dt><dd>We tested it on a real production ticket that had already been solved. We rolled the code back to before the fix and solved it again with the agents.<br><br>By hand, a ticket like that needs several developers involved at each stage. With the agents, <strong>one developer</strong> reviewing and approving closed it <strong>within hours</strong>. The fix matched the original exactly, as confirmed by the developer who tested it.</dd>
+              </dl>
+              <p class="stack">GitHub Copilot agents, COBOL, JCL, copybooks, human-in-the-loop review</p>
+            </div>
+          </details>
+
+          <details class="proj">
+            <summary><h3>BRD generator for mainframe programs</h3><span class="yr">2026</span><p class="one">Turns any mainframe program into a business requirements document.</p></summary>
+            <div class="more">
+              <dl class="psi">
+                <dt>Problem</dt><dd>Many mainframe programs have little or outdated documentation. The business rules only live in the code.</dd>
+                <dt>What I built</dt><dd>A reusable skill, built in GitHub Copilot, that reads a mainframe program and generates its business requirements document (BRD) as an HTML page. Any agent can use it.</dd>
+                <dt>Outcome</dt><dd>A readable record of what a program does and why. It's a base for storing that knowledge long term, and for blueprinting whole applications later.</dd>
+              </dl>
+              <p class="stack">GitHub Copilot skill, COBOL, HTML</p>
+            </div>
+          </details>
 
           <details class="proj">
             <summary><h3>Employee leave management system</h3><span class="yr">2026</span><p class="one">A full mainframe application, from CICS screens to batch jobs.</p></summary>
